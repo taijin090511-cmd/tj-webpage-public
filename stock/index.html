@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#172f55">
+  <link rel="icon" type="image/svg+xml" href="../assets/tj-mark.svg">
+  <title>주식 | TJ Webpage</title>
+  <style>
+    :root{--bg:#f2f6fc;--ink:#172743;--muted:#52637b;--line:#d4e0f0;--accent:#205bb1}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.7}a{color:inherit}a:focus-visible{outline:3px solid #9bccff;outline-offset:4px;border-radius:4px}
+    .wrap{max-width:1030px;padding:0 28px;margin:auto}
+    header{background:#172f55;border-bottom:1px solid #304a70}header .wrap{min-height:83px;display:flex;align-items:center;justify-content:space-between;gap:15px}header a{color:#f7faff;text-decoration:none;font-weight:750}header a:hover{color:#a8d5ff}header .brand{display:inline-flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:-.05em;white-space:nowrap}header .brand-mark{width:42px;height:42px;flex:none;filter:drop-shadow(0 3px 5px rgba(22,66,130,.15))}header .home{font-size:15px;white-space:nowrap}
+    .hero{background:#172f55;color:#fff;border-bottom:1px solid #304a70;padding:60px 0 56px}.eyebrow{font-size:13px;color:#9bccff;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:clamp(40px,7vw,70px);letter-spacing:-.055em;line-height:1.14;margin:14px 0 12px}
+    main.wrap{padding-top:42px;padding-bottom:48px}h2{font-size:24px;letter-spacing:-.035em;margin:0 0 17px}.grid{display:grid;grid-template-columns:1fr;gap:14px}.item{display:block;padding:14px 20px;line-height:1.45;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;transition:border-color .15s,transform .15s}.item:hover{border-color:var(--accent);transform:translateY(-2px)}.item .tag{display:block;font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.07em}.item strong{display:block;font-size:20px;margin:1px 0}.item .desc{display:block;font-size:14px;color:var(--muted)}.item:focus-visible{outline-color:#075dcc}
+    footer{border-top:1px solid var(--line);padding:32px 0 86px;color:var(--muted);font-size:13px}footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}footer strong{color:var(--ink)}
+    @media(max-width:620px){.wrap{padding:0 20px}header .wrap{min-height:72px}header .brand{font-size:17px;gap:8px}header .brand-mark{width:34px;height:34px}.hero{padding:42px 0 40px}main.wrap{padding-top:28px;padding-bottom:44px}.item{padding:14px 16px}}
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a class="brand" href="../main.html" aria-label="TJ Webpage 홈"><img class="brand-mark" src="../assets/tj-mark.svg" width="42" height="42" alt=""><span>TJ Webpage</span></a><a class="home" href="../main.html">← 메인으로</a></div></header>
+  <section class="hero" aria-labelledby="title"><div class="wrap"><div class="eyebrow">02 / FINANCE</div><h1 id="title">주식</h1></div></section>
+  <main class="wrap"><h2>주식 기본 개념</h2><div class="grid"><a class="item" href="basics.html"><span class="tag">주식 입문</span><strong>주식 기본 개념</strong><span class="desc">주식과 시장 → 주문과 체결 → 계좌·손익 → ETF → 기업 지표 → 위험 관리</span></a></div></main>
+  <footer><div class="wrap"><strong>TJ Webpage</strong><span>개인용 시작 페이지 · 노션 연동 전</span></div></footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="TJ Webpage 로고">
+  <defs>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#153d80"/>
+      <stop offset="1" stop-color="#276bc4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#blue)"/>
+  <path fill="#fff" d="M12 17h27v7H29v19h-7V24H12z"/>
+  <path fill="#9de1ff" d="M43 22h8v17c0 9-6 15-15 15-7 0-12-3-15-8l6-4c2 3 5 5 9 5 5 0 7-3 7-8z"/>
+</svg>

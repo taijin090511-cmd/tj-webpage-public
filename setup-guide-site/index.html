@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WSL · Hermes · OpenClaw · Discord 설치 가이드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #0d0d0d;
+      --muted: #666666;
+      --subtle: #888888;
+      --border: rgba(0, 0, 0, 0.07);
+      --border-strong: rgba(0, 0, 0, 0.12);
+      --surface: #ffffff;
+      --surface-soft: #fafafa;
+      --green: #18e299;
+      --green-soft: #d4fae8;
+      --green-deep: #0fa76e;
+      --shadow: 0 18px 70px rgba(0, 0, 0, 0.08);
+      --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.045);
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans KR", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(24, 226, 153, 0.22), transparent 34rem),
+        radial-gradient(circle at 90% 8%, rgba(85, 118, 255, 0.10), transparent 28rem),
+        var(--bg);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #0d0d0d;
+      color: var(--green);
+      font-family: "Geist Mono", monospace;
+      font-size: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #333;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--green-deep); }
+
+    .pill-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      background: #0d0d0d;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid #0d0d0d;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.10);
+      transition: transform .2s ease, opacity .2s ease;
+    }
+
+    .pill-button:hover { transform: translateY(-1px); opacity: .92; }
+
+    .ghost-button {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      box-shadow: none;
+    }
+
+    main { overflow: hidden; }
+
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 84px 24px 56px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      width: fit-content;
+      margin: 0 auto 22px;
+      padding: 7px 13px;
+      border-radius: 9999px;
+      background: rgba(212, 250, 232, 0.75);
+      color: var(--green-deep);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      border: 1px solid rgba(15, 167, 110, 0.14);
+    }
+
+    .hero h1 {
+      margin: 0 auto;
+      max-width: 880px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.05;
+      letter-spacing: -2.2px;
+      font-weight: 700;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #0d0d0d 0%, #0fa76e 52%, #0d0d0d 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 24px auto 0;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+      line-height: 1.72;
+      word-break: keep-all;
+    }
+
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .overview-panel {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px 76px;
+    }
+
+    .flow-box {
+      position: relative;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: rgba(255,255,255,0.70);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .flow-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(135deg, rgba(24,226,153,0.12), transparent 38%, rgba(13,13,13,0.03));
+    }
+
+    .flow-head {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 10px 22px;
+    }
+
+    .flow-head h2 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.12;
+      letter-spacing: -1px;
+    }
+
+    .flow-head p {
+      max-width: 420px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+      word-break: keep-all;
+    }
+
+    .cards {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 2.12fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .choice-group {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding: 42px 14px 14px;
+      border-radius: 28px;
+      border: 1px solid rgba(15, 167, 110, 0.22);
+      background: linear-gradient(180deg, rgba(212,250,232,0.58), rgba(255,255,255,0.46));
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.70), 0 18px 50px rgba(15, 167, 110, 0.08);
+    }
+
+    .choice-label {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 18px;
+      border-radius: 9999px;
+      background: #0d0d0d;
+      color: #18e299;
+      font-family: "Geist Mono", "Noto Sans KR", monospace;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+      z-index: 2;
+    }
+
+    .choice-group .card {
+      min-height: 305px;
+    }
+
+    .card {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(24,226,153,0.55);
+      box-shadow: 0 18px 50px rgba(15, 167, 110, 0.14);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .step {
+      font-family: "Geist Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-deep);
+      background: var(--green-soft);
+      border: 1px solid rgba(15,167,110,0.12);
+      padding: 6px 10px;
+      border-radius: 9999px;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: #0d0d0d;
+      color: #fff;
+      font-size: 24px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 25px;
+      letter-spacing: -0.65px;
+      line-height: 1.18;
+    }
+
+    .card p {
+      margin: 13px 0 22px;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 15px;
+      word-break: keep-all;
+    }
+
+    .card-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .card-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .card-list li::before {
+      content: "✓";
+      color: var(--green-deep);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+
+    .card-link {
+      margin-top: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .card-link span:last-child {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(250,250,250,0.8);
+    }
+
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .cards { grid-template-columns: 1fr; }
+      .choice-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow-head { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 58px; }
+      .hero h1 { letter-spacing: -1.3px; }
+      .cards { grid-template-columns: 1fr; }
+      .choice-group { grid-template-columns: 1fr; padding: 46px 12px 12px; }
+      .card { min-height: auto; }
+      .choice-group .card { min-height: auto; }
+      .flow-box { padding: 12px; border-radius: 22px; }
+      .flow-head { padding: 12px 10px 20px; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="주요 메뉴">
+      <a class="brand" href="index.html" aria-label="홈으로 이동">
+        <span class="brand-mark">AI</span>
+        <span>Agent Setup Guide</span>
+      </a>
+      <div class="nav-links">
+        <a href="wsl.html">WSL</a>
+        <a href="hermes.html">Hermes</a>
+        <a href="openclaw.html">OpenClaw</a>
+        <a href="discord.html">Discord 연동</a>
+      </div>
+      <a class="pill-button" href="#start">설치 순서 보기</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Beginner Friendly Setup</div>
+      <h1><span>AI 에이전트 설치 가이드</span></h1>
+      <p>
+        Windows에서 WSL을 설치하고, WSL 안에 Hermes Agent와 OpenClaw를 구성한 뒤,
+        Discord에서 바로 사용할 수 있도록 연결하는 과정을 단계별로 정리합니다.
+      </p>
+      <div class="hero-actions">
+        <a class="pill-button" href="#start">설치 흐름 보기</a>
+      </div>
+    </section>
+
+    <section id="start" class="overview-panel" aria-labelledby="flow-title">
+      <div class="flow-box">
+        <div class="flow-head">
+          <div>
+            <h2 id="flow-title">설치 흐름</h2>
+          </div>
+
+        </div>
+
+        <div class="cards">
+          <a class="card" href="wsl.html">
+            <div>
+              <div class="card-top">
+                <span class="step">STEP 01</span>
+                <span class="icon">⌘</span>
+              </div>
+              <h3>WSL 설치</h3>
+              <p>Windows에서 Linux 환경을 사용할 수 있도록 WSL2와 Ubuntu를 설치합니다.</p>
+              <ul class="card-list">
+                <li>WSL2 활성화</li>
+                <li>Ubuntu 설치</li>
+                <li>기본 패키지 준비</li>
+              </ul>
+            </div>
+            <div class="card-link"><span>WSL 가이드 열기</span><span>→</span></div>
+          </a>
+
+          <div class="choice-group" aria-label="Hermes 또는 OpenClaw 선택 설치">
+            <div class="choice-label">선택</div>
+          <a class="card" href="hermes.html">
+            <div>
+              <div class="card-top">
+                <span class="step">STEP 02</span>
+                <span class="icon">◆</span>
+              </div>
+              <h3>Hermes 설치</h3>
+              <p>터미널과 Discord에서 사용할 수 있는 Hermes Agent를 설치하고 모델을 설정합니다.</p>
+              <ul class="card-list">
+                <li>설치 스크립트 실행</li>
+                <li>모델/Provider 설정</li>
+                <li>상태 점검</li>
+              </ul>
+            </div>
+            <div class="card-link"><span>Hermes 가이드 열기</span><span>→</span></div>
+            </a>
+
+            <a class="card" href="openclaw.html">
+            <div>
+              <div class="card-top">
+                <span class="step">STEP 02</span>
+                <span class="icon">◈</span>
+              </div>
+              <h3>OpenClaw 설치</h3>
+              <p>OpenClaw를 설치하고 Claude/OAuth 기반 인증 흐름을 정리합니다.</p>
+              <ul class="card-list">
+                <li>Node/npm 준비</li>
+                <li>OpenClaw 설치</li>
+                <li>온보딩 실행</li>
+              </ul>
+            </div>
+            <div class="card-link"><span>OpenClaw 가이드 열기</span><span>→</span></div>
+            </a>
+          </div>
+
+          <a class="card" href="discord.html">
+            <div>
+              <div class="card-top">
+                <span class="step">STEP 03</span>
+                <span class="icon">☍</span>
+              </div>
+              <h3>Discord 연동</h3>
+              <p>Discord 봇을 만들고 Hermes Gateway와 연결해 채팅에서 에이전트를 사용합니다.</p>
+              <ul class="card-list">
+                <li>봇 생성</li>
+                <li>Message Content Intent</li>
+                <li>Gateway 연결</li>
+              </ul>
+            </div>
+            <div class="card-link"><span>Discord 가이드 열기</span><span>→</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>AI Agent Setup Guide</span>
+      <span>WSL → Hermes or OpenClaw → Discord</span>
+    </div>
+  </footer>
+</body>
+</html>
