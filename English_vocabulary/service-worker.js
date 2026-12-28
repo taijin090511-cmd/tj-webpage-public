@@ -1,4 +1,4 @@
-const CACHE_NAME = 'english-vocabulary-v10';
+const CACHE_NAME = 'english-vocabulary-v11';
 const APP_SHELL = [
   './',
   './index.html',
