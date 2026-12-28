@@ -69,11 +69,12 @@ body{padding:0;overscroll-behavior-x:none}
 }
 @media(max-width:430px){.app{padding-top:max(9px,env(safe-area-inset-top));padding-right:max(8px,env(safe-area-inset-right));padding-left:max(8px,env(safe-area-inset-left))}.side{padding:8px}.hero{padding:15px 12px 13px}.content{padding:10px 8px 16px}.wordRow{grid-template-columns:44px minmax(0,1fr) 44px 44px;padding:11px 7px;column-gap:5px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.syncBox{display:flex;align-items:center;gap:8px;justify-content:flex-end;flex-wrap:wrap;max-width:560px}.syncBox .ghost{font-size:13px;min-height:40px;padding:7px 12px}.syncStatus{font-size:12px;color:var(--muted);max-width:260px;overflow-wrap:anywhere}.syncStatus[data-tone="ok"]{color:var(--accent);font-weight:750}.syncStatus[data-tone="error"]{color:var(--bad)}.syncBox [hidden]{display:none!important}@media(max-width:620px){.syncBox{justify-content:flex-start;max-width:100%;width:100%;gap:6px}.syncStatus{max-width:100%;width:100%;font-size:12px}.syncBox .ghost{min-height:42px}.top{gap:10px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><div class="mark">ES</div><div><h1>English Vocabulary</h1><div class="subtitle">Day 1–30 · 오프라인 단어 학습</div></div></div></header>
+<header class="top"><div class="brand"><div class="mark">ES</div><div><h1>English Vocabulary</h1><div class="subtitle">Day 1–30 · 오프라인 및 동기화 학습</div></div></div><div class="syncBox" aria-label="기기 간 학습 기록 동기화"><span class="syncStatus" id="syncStatus" role="status" aria-live="polite">동기화 준비 중…</span><button id="syncLogin" type="button" class="ghost" disabled>Google 로그인</button><button id="syncNow" type="button" class="ghost" hidden>동기화</button><button id="syncLogout" type="button" class="ghost" hidden>로그아웃</button><button id="syncBackup" type="button" class="ghost" hidden>연동 전 백업</button></div></header>
 <div class="layout">
 <aside class="side"><div class="sideTitle">Study days</div><div class="mobileDayPicker"><button type="button" id="prevDay" aria-label="이전 Day">‹</button><select id="daySelect" aria-label="학습 Day 선택"></select><button type="button" id="nextDay" aria-label="다음 Day">›</button></div><nav class="dayNav" id="dayNav"></nav></aside>
 <main class="main"><section class="hero"><div class="eyebrow" id="dayLabel">VOCABULARY</div><div class="heroRow"><div><h2 id="heroTitle">Day 1</h2><p id="heroText">해커스 TOEIC · 전체 단어</p></div><div class="heroActions"><label class="completionCheck" id="completionLabel"><input type="checkbox" id="dayComplete"><span>학습 완료</span></label><button class="primary" id="quickQuiz">바로 퀴즈</button></div></div></section><nav class="tabs"><button class="tab active" data-view="words">단어장</button><button class="tab" data-view="quiz">단어 퀴즈</button><button class="tab" data-view="favorites">즐겨찾기</button><button class="tab" data-view="import">내 단어 가져오기</button></nav><section class="content" id="content"></section></main>
@@ -86,7 +87,7 @@ const isDaysData=value=>Array.isArray(value)&&value.length>0&&value.length<=30&&
 const defaultState={day:0,view:'words',favorites:[],memorizedWords:[],seen:[],correct:0,total:0,completedDays:[]};
 let custom=readStoredJSON('es_custom',null);let days=isDaysData(custom)?custom:DEFAULT_DAYS;let state=Object.assign({},defaultState,readStoredJSON(key,{}));let quiz=null;
 if(!Number.isInteger(state.day)||state.day<0||state.day>=days.length)state.day=0;if(!Array.isArray(state.completedDays))state.completedDays=[];if(!Array.isArray(state.favorites))state.favorites=[];if(!Array.isArray(state.memorizedWords))state.memorizedWords=[];if(!Array.isArray(state.seen))state.seen=[];if(!Number.isFinite(state.correct))state.correct=0;if(!Number.isFinite(state.total))state.total=0;
-const $=s=>document.querySelector(s), content=$('#content');const save=()=>localStorage.setItem(key,JSON.stringify(state));const esc=value=>String(value??'').replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
+const $=s=>document.querySelector(s), content=$('#content');const save=()=>{localStorage.setItem(key,JSON.stringify(state));window.vocabSync?.changed()};const esc=value=>String(value??'').replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]));
 function goDay(index){if(index<0||index>=days.length)return;state.day=index;state.view='words';quiz=null;save();render()}
 function renderNav(){const nav=$('#dayNav'),select=$('#daySelect');nav.innerHTML=days.map((d,i)=>{const done=state.completedDays.includes(i);return `<button class="dayBtn ${i===state.day?'active ':''}${done?'completed':''}" data-day="${i}">Day ${i+1}<span>${done?'✓ ':''}${d.words.length} words</span></button>`}).join('');nav.querySelectorAll('button').forEach(b=>b.onclick=()=>goDay(+b.dataset.day));select.innerHTML=days.map((d,i)=>`<option value="${i}">${state.completedDays.includes(i)?'✓ ':''}Day ${i+1} · ${d.words.length}단어</option>`).join('');select.value=String(state.day);select.onchange=()=>goDay(+select.value);$('#prevDay').disabled=state.day===0;$('#nextDay').disabled=state.day===days.length-1;$('#prevDay').onclick=()=>goDay(state.day-1);$('#nextDay').onclick=()=>goDay(state.day+1)}
 function renderHeader(){let d=days[state.day],done=state.completedDays.includes(state.day),memorized=d.words.filter(w=>state.memorizedWords.includes(w[0])).length;$('#heroTitle').textContent=`Day ${state.day+1}`;$('#heroText').textContent=`${d.theme} · 암기 ${memorized}/${d.words.length}`;$('#dayLabel').textContent='VOCABULARY / '+String(state.day+1).padStart(2,'0');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.view===state.view));$('#dayComplete').checked=done;$('#completionLabel').classList.toggle('checked',done);$('#completionLabel span').textContent=done?'학습 완료됨':'학습 완료'}
@@ -107,13 +108,125 @@ function startQuiz(mode,count){let words=days[state.day].words,n=count==='all'?w
 function renderQuestion(){let q=quiz.questions[quiz.index],words=days[state.day].words,answer=q.dir==='en-ko'?q.w[1]:q.w[0],pool=words.filter(w=>w[0]!==q.w[0]).map(w=>q.dir==='en-ko'?w[1]:w[0]),options=shuffle([answer,...shuffle(pool).slice(0,3)]);quiz.options=options;quiz.answer=answer;content.innerHTML=`<div class="quizBox"><div class="progressTrack"><div class="progressBar" style="width:${quiz.index/quiz.questions.length*100}%"></div></div><div class="quizMeta"><span>Day ${state.day+1}</span><span>${quiz.index+1} / ${quiz.questions.length}</span></div><div class="question"><small>${q.dir==='en-ko'?'알맞은 뜻을 고르세요':'알맞은 단어를 고르세요'}</small><h3>${esc(q.dir==='en-ko'?q.w[0]:q.w[1])}</h3>${q.dir==='en-ko'?'<button class="iconBtn speak" id="speakQ">▶</button>':''}</div><div class="options">${options.map((o,i)=>`<button class="option" data-option="${i}"><span class="kbd">${i+1}</span>&nbsp; ${esc(o)}</button>`).join('')}</div><div class="feedback" id="feedback"></div></div>`;document.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>answerQuestion(+b.dataset.option));if($('#speakQ'))$('#speakQ').onclick=()=>speak(q.w[0])}
 function answerQuestion(i){if(quiz.answered)return;quiz.answered=true;let chosen=quiz.options[i],ok=chosen===quiz.answer,q=quiz.questions[quiz.index];state.total++;if(ok){state.correct++;quiz.score++}else quiz.wrong.push(q.w);save();document.querySelectorAll('[data-option]').forEach((b,j)=>{b.disabled=true;if(quiz.options[j]===quiz.answer)b.classList.add('correct');else if(j===i)b.classList.add('wrong')});let memorized=state.memorizedWords.includes(q.w[0]),wrongCheck=ok?'':`<label class="wrongReviewCheck ${memorized?'memorized':''}"><input type="checkbox" id="wrongMemorized" ${memorized?'checked':''}><span>암기 완료 체크 (필요하면 해제)</span></label>`;$('#feedback').innerHTML=`<div class="feedbackStatus"><strong class="${ok?'good':'bad'}">${ok?'정답입니다.':'정답: '+esc(quiz.answer)}</strong>${wrongCheck}</div><button class="primary" id="nextQ">${quiz.index+1===quiz.questions.length?'결과 보기':'다음 문제'}</button>`;if(!ok){let check=$('#wrongMemorized');check.onchange=()=>{toggleMemorized(q.w[0],check.checked,check.closest('.wrongReviewCheck'));check.closest('.wrongReviewCheck').classList.toggle('memorized',check.checked)}}$('#nextQ').onclick=()=>{quiz.index++;quiz.answered=false;quiz.index<quiz.questions.length?renderQuestion():renderResult()}}
 function renderResult(){let pct=Math.round(quiz.score/quiz.questions.length*100);content.innerHTML=`<div class="result"><div class="eyebrow">QUIZ COMPLETE</div><h2>Day ${state.day+1} 완료</h2><div class="scoreRing" style="--pct:${pct}%"><b>${pct}%</b></div><p>${quiz.questions.length}문제 중 <b>${quiz.score}문제</b> 정답</p><div class="resultActions"><button class="primary" id="retry">다시 풀기</button><button class="ghost" id="backWords">단어장 보기</button></div>${quiz.wrong.length?`<div class="wrongList"><h3>틀린 단어</h3>${[...new Map(quiz.wrong.map(w=>[w[0],w])).values()].map(w=>`<div class="wrongItem"><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div>`).join('')}</div>`:'<p><b>완벽합니다. 틀린 단어가 없습니다.</b></p>'}</div>`;$('#retry').onclick=()=>renderQuizSetup();$('#backWords').onclick=()=>{state.view='words';render()}}
-const normalizeBackupState=value=>{if(!value||typeof value!=='object')throw new Error('학습 기록 형식이 올바르지 않습니다.');const views=['words','quiz','favorites','import'];return{day:Number.isInteger(value.day)&&value.day>=0&&value.day<30?value.day:0,view:views.includes(value.view)?value.view:'words',favorites:Array.isArray(value.favorites)?[...new Set(value.favorites.filter(x=>typeof x==='string').slice(0,5000))]:[],seen:Array.isArray(value.seen)?[...new Set(value.seen.filter(x=>typeof x==='string').slice(0,5000))]:[],correct:Number.isFinite(value.correct)&&value.correct>=0?Math.floor(value.correct):0,total:Number.isFinite(value.total)&&value.total>=0?Math.floor(value.total):0,completedDays:Array.isArray(value.completedDays)?[...new Set(value.completedDays.filter(x=>Number.isInteger(x)&&x>=0&&x<30))]:[]}};
+const normalizeBackupState=value=>{if(!value||typeof value!=='object')throw new Error('학습 기록 형식이 올바르지 않습니다.');const views=['words','quiz','favorites','import'];return{day:Number.isInteger(value.day)&&value.day>=0&&value.day<30?value.day:0,view:views.includes(value.view)?value.view:'words',favorites:Array.isArray(value.favorites)?[...new Set(value.favorites.filter(x=>typeof x==='string'))]:[],memorizedWords:Array.isArray(value.memorizedWords)?[...new Set(value.memorizedWords.filter(x=>typeof x==='string'))]:[],seen:Array.isArray(value.seen)?[...new Set(value.seen.filter(x=>typeof x==='string'))]:[],correct:Number.isFinite(value.correct)&&value.correct>=0?Math.floor(value.correct):0,total:Number.isFinite(value.total)&&value.total>=0?Math.floor(value.total):0,completedDays:Array.isArray(value.completedDays)?[...new Set(value.completedDays.filter(x=>Number.isInteger(x)&&x>=0&&x<30))]:[]}};
 async function exportProgress(){const payload={app:'English Vocabulary',version:1,exportedAt:new Date().toISOString(),state:normalizeBackupState(state),customDays:localStorage.getItem('es_custom')?days:null};const text=JSON.stringify(payload,null,2),name=`english-vocabulary-progress-${new Date().toISOString().slice(0,10)}.json`,file=new File([text],name,{type:'application/json'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({title:'English Vocabulary 학습 기록',files:[file]});return}}catch(error){if(error.name==='AbortError')return}const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 async function importProgress(file){if(!file)return;try{if(file.size>5*1024*1024)throw new Error('백업 파일이 너무 큽니다.');const payload=JSON.parse(await file.text()),nextState=normalizeBackupState(payload.state);if(payload.customDays!==null&&payload.customDays!==undefined&&!isDaysData(payload.customDays))throw new Error('사용자 단어 데이터 형식이 올바르지 않습니다.');localStorage.setItem(key,JSON.stringify(nextState));if(payload.customDays)localStorage.setItem('es_custom',JSON.stringify(payload.customDays));else localStorage.removeItem('es_custom');alert('학습 기록을 복원했습니다.');location.reload()}catch(error){alert(`백업을 가져오지 못했습니다. ${error.message}`)}}
-function renderImport(){content.innerHTML=`<div class="importBox"><div class="notice"><b>내 교재 단어로 교체하기</b><br>한 줄에 <code>Day번호,영단어,한국어 뜻,품사</code> 형식으로 Day 1–30을 입력하세요. 예: <code>1,applicant,지원자,n.</code><br>각 Day에는 퀴즈 생성을 위해 최소 4개 단어가 필요합니다.</div><textarea id="csvInput" maxlength="500000" placeholder="1,word,뜻,n.\n1,example,예시,n.\n2,business,사업,n."></textarea><div class="setupLine"><button class="primary" id="applyImport">단어 가져오기</button><button class="ghost" id="restoreDefault">기본 단어 복원</button></div><div class="notice"><b>학습 기록 백업</b><br>완료한 Day, 즐겨찾기, 퀴즈 기록과 사용자 단어를 JSON 파일로 내보내거나 복원합니다.</div><div class="setupLine"><button class="ghost" id="exportProgress">기록 내보내기</button><button class="ghost" id="chooseProgress">기록 가져오기</button><input type="file" id="progressFile" accept="application/json,.json" hidden></div></div>`;$('#applyImport').onclick=()=>{const clean=(value,max)=>String(value??'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,max),lines=$('#csvInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length||lines.length>6000){alert('1개 이상 6,000개 이하의 단어를 입력해 주세요.');return}let newDays=Array.from({length:30},(_,i)=>({theme:`사용자 단어 Day ${i+1}`,words:[]}));for(const line of lines){let [rawDay,rawWord,rawMeaning,rawPos='']=line.split(','),dayNumber=Number(rawDay),word=clean(rawWord,120),meaning=clean(rawMeaning,300),pos=clean(rawPos,40);if(Number.isInteger(dayNumber)&&dayNumber>=1&&dayNumber<=30&&word&&meaning)newDays[dayNumber-1].words.push([word,meaning,pos])}if(newDays.some(day=>day.words.length<4)){alert('Day 1–30 각각에 최소 4개 단어가 필요합니다.');return}days=newDays;localStorage.setItem('es_custom',JSON.stringify(days));state.day=0;state.view='words';state.completedDays=[];save();render()};$('#restoreDefault').onclick=()=>{localStorage.removeItem('es_custom');days=DEFAULT_DAYS;state.day=0;state.view='words';state.completedDays=[];save();render()};$('#exportProgress').onclick=exportProgress;$('#chooseProgress').onclick=()=>$('#progressFile').click();$('#progressFile').onchange=e=>importProgress(e.target.files[0])}
+function renderImport(){content.innerHTML=`<div class="importBox"><div class="notice"><b>내 교재 단어로 교체하기</b><br>한 줄에 <code>Day번호,영단어,한국어 뜻,품사</code> 형식으로 Day 1–30을 입력하세요. 예: <code>1,applicant,지원자,n.</code><br>각 Day에는 퀴즈 생성을 위해 최소 4개 단어가 필요합니다.</div><textarea id="csvInput" maxlength="500000" placeholder="1,word,뜻,n.\n1,example,예시,n.\n2,business,사업,n."></textarea><div class="setupLine"><button class="primary" id="applyImport">단어 가져오기</button><button class="ghost" id="restoreDefault">기본 단어 복원</button></div><div class="notice"><b>학습 기록 백업</b><br>완료한 Day, 개별 단어 암기 체크, 즐겨찾기, 퀴즈 기록과 사용자 단어를 JSON 파일로 내보내거나 복원합니다.</div><div class="setupLine"><button class="ghost" id="exportProgress">기록 내보내기</button><button class="ghost" id="chooseProgress">기록 가져오기</button><input type="file" id="progressFile" accept="application/json,.json" hidden></div></div>`;$('#applyImport').onclick=()=>{const clean=(value,max)=>String(value??'').replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,max),lines=$('#csvInput').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(!lines.length||lines.length>6000){alert('1개 이상 6,000개 이하의 단어를 입력해 주세요.');return}let newDays=Array.from({length:30},(_,i)=>({theme:`사용자 단어 Day ${i+1}`,words:[]}));for(const line of lines){let [rawDay,rawWord,rawMeaning,rawPos='']=line.split(','),dayNumber=Number(rawDay),word=clean(rawWord,120),meaning=clean(rawMeaning,300),pos=clean(rawPos,40);if(Number.isInteger(dayNumber)&&dayNumber>=1&&dayNumber<=30&&word&&meaning)newDays[dayNumber-1].words.push([word,meaning,pos])}if(newDays.some(day=>day.words.length<4)){alert('Day 1–30 각각에 최소 4개 단어가 필요합니다.');return}days=newDays;localStorage.setItem('es_custom',JSON.stringify(days));state.day=0;state.view='words';state.completedDays=[];save();render()};$('#restoreDefault').onclick=()=>{localStorage.removeItem('es_custom');days=DEFAULT_DAYS;state.day=0;state.view='words';state.completedDays=[];save();render()};$('#exportProgress').onclick=exportProgress;$('#chooseProgress').onclick=()=>$('#progressFile').click();$('#progressFile').onchange=e=>importProgress(e.target.files[0])}
 function renderContent(){if(state.view==='words')renderWords();else if(state.view==='quiz')quiz?renderQuestion():renderQuizSetup();else if(state.view==='favorites')renderFavorites();else renderImport()}
 function render(){renderNav();renderHeader();renderContent()}
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{state.view=t.dataset.view;quiz=null;save();render()});$('#dayComplete').onchange=e=>{const i=state.completedDays.indexOf(state.day),dayWords=days[state.day].words.map(w=>w[0]);if(e.target.checked){if(i<0)state.completedDays.push(state.day);state.memorizedWords=[...new Set([...state.memorizedWords,...dayWords])]}else{if(i>=0)state.completedDays.splice(i,1);const currentWords=new Set(dayWords);state.memorizedWords=state.memorizedWords.filter(word=>!currentWords.has(word))}save();render()};$('#quickQuiz').onclick=()=>{state.view='quiz';quiz=null;save();render()};document.addEventListener('keydown',e=>{if(quiz&&!quiz.answered&&state.view==='quiz'&&/[1-4]/.test(e.key))answerQuestion(+e.key-1);if(quiz&&quiz.answered&&e.key==='Enter')$('#nextQ')?.click()});if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(error=>console.warn('Service worker registration failed:',error)));render();
+</script>
+<script type="module">
+
+
+const cleanList=(v,type)=>[...new Set((Array.isArray(v)?v:[]).filter(x=>type==='day'?Number.isInteger(x)&&x>=0&&x<30:typeof x==='string'))].sort(type==='day'?(a,b)=>a-b:undefined);
+const count=v=>Number.isSafeInteger(v)&&v>=0?v:0;
+function canonical(raw={}){
+  const p=raw.progress||{}, total=count(p.total);
+  return {progress:{favorites:cleanList(p.favorites),memorizedWords:cleanList(p.memorizedWords),seen:cleanList(p.seen),correct:Math.min(count(p.correct),total),total,completedDays:cleanList(p.completedDays,'day')},customJson:typeof raw.customJson==='string'?raw.customJson:null};
+}
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function mergeCloud(remote,local,base){
+  if(!remote)return canonical(local);
+  remote=canonical(remote);local=canonical(local);base=base?canonical(base):null;
+  const p={},r=remote.progress,l=local.progress,b=base?.progress;
+  for(const k of ['favorites','memorizedWords','seen','completedDays']){
+    const removed=b?new Set(b[k].filter(x=>!l[k].includes(x))):new Set();
+    const added=b?l[k].filter(x=>!b[k].includes(x)):l[k];
+    p[k]=cleanList([...r[k].filter(x=>!removed.has(x)),...added],k==='completedDays'?'day':undefined);
+  }
+  for(const k of ['correct','total'])p[k]=b?Math.max(0,r[k]+(l[k]-b[k])):Math.max(r[k],l[k]);
+  p.correct=Math.min(p.correct,p.total);
+  let customJson=remote.customJson;
+  if(!base){if(customJson===null)customJson=local.customJson;}
+  else if(local.customJson!==base.customJson&&remote.customJson===base.customJson){customJson=local.customJson;}
+  return canonical({progress:p,customJson});
+}
+
+const statusEl=document.getElementById('syncStatus'),loginBtn=document.getElementById('syncLogin'),nowBtn=document.getElementById('syncNow'),logoutBtn=document.getElementById('syncLogout'),backupBtn=document.getElementById('syncBackup');
+const baseKey='englishSprint_cloud_base_v1', backupKey='englishSprint_beforeCloud_v1', conflictKey='englishSprint_cloud_conflict_v1';
+const show=(text,tone='')=>{statusEl.textContent=text;statusEl.dataset.tone=tone;};
+let auth,db,authSDK,fsSDK,user=null,ref=null,unsubscribe=null,base=null,timer=null,busy=false,again=false,generation=0,conflicted=false;
+const take=()=>canonical({progress:state,customJson:localStorage.getItem('es_custom')?JSON.stringify(days):null});
+const backupPayload=()=>({app:'English Vocabulary',version:1,exportedAt:new Date().toISOString(),state:normalizeBackupState(state),customDays:localStorage.getItem('es_custom')?days:null});
+const makeBackup=keyName=>{localStorage.setItem(keyName,JSON.stringify(backupPayload()));backupBtn.hidden=false;};
+backupBtn.hidden=!(localStorage.getItem(backupKey)||localStorage.getItem(conflictKey));
+backupBtn.onclick=async()=>{const json=localStorage.getItem(conflictKey)||localStorage.getItem(backupKey);if(!json)return;const name='english-vocabulary-before-sync.json',file=new File([json],name,{type:'application/json'});try{if(navigator.canShare?.({files:[file]})){await navigator.share({title:'동기화 전 학습 기록',files:[file]});return}}catch(e){if(e.name==='AbortError')return}const url=URL.createObjectURL(file),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+function apply(record){
+  const old=take();if(same(old,record))return;
+  let nextDays=DEFAULT_DAYS;
+  if(record.customJson!==null){const parsed=JSON.parse(record.customJson);if(!isDaysData(parsed)||parsed.some(d=>d.words.length<4))throw Error('사용자 단어 형식 오류');nextDays=parsed;}
+  const customChanged=record.customJson!==old.customJson;
+  if(customChanged){if(record.customJson!==null)localStorage.setItem('es_custom',record.customJson);else localStorage.removeItem('es_custom');days=nextDays;quiz=null;}
+  Object.assign(state,record.progress);if(state.day>=days.length)state.day=0;
+  localStorage.setItem(key,JSON.stringify(state));
+  if(!customChanged&&((state.view==='quiz'&&quiz)||state.view==='import')){renderNav();renderHeader();}else render();
+}
+function schedule(delay=450){
+  if(!user)return;clearTimeout(timer);timer=setTimeout(()=>{void flush()},delay);
+}
+window.vocabSync={changed(){if(user&&(!base||!same(take(),base))){show(navigator.onLine?'동기화 대기 중…':'오프라인 · 기기에 저장','');schedule();}}};
+async function flush(){
+  if(!user||!ref)return false;
+  if(busy){again=true;return false;}
+  const capturedUser=user.uid,token=generation,docRef=ref,local=take(),previous=base;busy=true;
+  try{
+    show('동기화 중…');let conflict=false;
+    const result=await fsSDK.runTransaction(db,async tx=>{
+      const snap=await tx.get(docRef);
+      const remote=snap.exists()?canonical(snap.data()):null;
+      if(remote?.customJson!==null&&remote?.customJson!==undefined&&remote.customJson!==local.customJson&&!previous&&local.customJson!==null)conflict=true;
+      if(previous&&remote&&local.customJson!==previous.customJson&&remote.customJson!==previous.customJson&&local.customJson!==remote.customJson)conflict=true;
+      const next=mergeCloud(remote,local,previous);
+      if(new TextEncoder().encode(JSON.stringify(next)).length>800000)throw Error('동기화할 데이터가 너무 큽니다. 기기에 기록을 보관합니다.');
+      if(!remote||!same(remote,next))tx.set(docRef,{version:1,...next,updatedAt:fsSDK.serverTimestamp()});
+      return next;
+    });
+    if(token!==generation||user?.uid!==capturedUser)return false;
+    const latest=take();
+    if(conflict){makeBackup(conflictKey);conflicted=true;}
+    const nextLocal=mergeCloud(result,latest,local);
+    localStorage.setItem(baseKey,JSON.stringify({uid:capturedUser,data:result}));
+    base=result;apply(nextLocal);
+    show(conflicted?'동기화 완료 · 다른 단어장 백업 보관':'✓ 동기화 완료','ok');
+    if(!same(take(),base))again=true;
+    return true;
+  }catch(e){if(token===generation){const msg=e.code==='permission-denied'?'허용된 Google 계정인지 확인하세요':navigator.onLine?'동기화 실패 · 기기 기록 보관':'오프라인 · 기기에 저장';show(msg,'error');console.warn('Vocabulary sync:',e.code||e.message);}return false;
+  }finally{busy=false;if(again&&token===generation){again=false;schedule(350);}}
+}
+async function setup(){
+  try{
+    const sdk='https://www.gstatic.com/firebasejs/12.6.0/';
+    const appSDK=await import(sdk+'firebase-app.js');authSDK=await import(sdk+'firebase-auth.js');fsSDK=await import(sdk+'firebase-firestore.js');
+    const app=appSDK.initializeApp({apiKey:"AIzaSyA-MDDHV9Bj4whgfcNSjwIzXosgcaFwlRc",authDomain:"tj-english-vocabulary.firebaseapp.com",projectId:"tj-english-vocabulary",storageBucket:"tj-english-vocabulary.firebasestorage.app",messagingSenderId:"196149239981",appId:"1:196149239981:web:9f390826d706236e54e624"});
+    auth=authSDK.getAuth(app);db=fsSDK.getFirestore(app);
+    loginBtn.disabled=false;
+    loginBtn.onclick=async()=>{loginBtn.disabled=true;show('Google 로그인 중…');try{const provider=new authSDK.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});await authSDK.signInWithPopup(auth,provider);}catch(e){show(e.code==='auth/popup-blocked'?'팝업 허용 후 다시 로그인하세요':'로그인하지 못했습니다. 다시 시도하세요.','error');console.warn('Vocabulary login:',e.code||e.message);}finally{loginBtn.disabled=false;}};
+    logoutBtn.onclick=async()=>{if(user&&busy){show('동기화가 끝난 뒤 로그아웃하세요.');return}if(user&&!same(take(),base))await flush();await authSDK.signOut(auth);};
+    nowBtn.onclick=()=>{void flush()};
+    authSDK.onAuthStateChanged(auth,async nextUser=>{
+      generation++;clearTimeout(timer);unsubscribe?.();unsubscribe=null;user=nextUser;ref=null;again=false;base=null;conflicted=false;
+      loginBtn.hidden=!!user;nowBtn.hidden=!user;logoutBtn.hidden=!user;
+      if(!user){show('기기 기록 저장 중 · Google 로그인하면 연동');return;}
+      const saved=readStoredJSON(baseKey,null);if(saved?.uid===user.uid&&saved.data)base=canonical(saved.data);
+      try{if(!base&&!localStorage.getItem(backupKey))makeBackup(backupKey);}catch(e){show('백업 저장 공간 부족 · 동기화 중단','error');user=null;loginBtn.hidden=false;nowBtn.hidden=true;logoutBtn.hidden=false;return;}
+      ref=fsSDK.doc(db,'vocabularyProgress',user.uid);
+      const token=generation;
+      unsubscribe=fsSDK.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+        if(token!==generation||snap.metadata.fromCache||snap.metadata.hasPendingWrites)return;
+        const remote=snap.exists()?canonical(snap.data()):null;
+        if(!base||!remote||!same(remote,base)||!same(take(),base))schedule(100);
+      },e=>{if(token===generation)show(e.code==='permission-denied'?'허용된 Google 계정인지 확인하세요':'연결 오류 · 기기 기록 보관','error');});
+      void flush();
+    });
+    window.addEventListener('online',()=>schedule(100));
+    window.addEventListener('offline',()=>{if(user)show('오프라인 · 기기에 저장');});
+    window.addEventListener('focus',()=>schedule(150));
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)schedule(100);});
+  }catch(e){show('오프라인 학습 가능 · 인터넷 연결 후 새로고침','error');console.warn('Vocabulary sync setup:',e.message);}
+}
+void setup();
+
 </script>
 </body>
 </html>
