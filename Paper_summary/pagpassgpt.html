@@ -1,20 +1,151 @@
 <!DOCTYPE html>
 
-<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>PagPassGPT 논문 요약 | TJ Webpage</title><style>:root{--bg:#f2f6fc;--ink:#172743;--muted:#52637b;--line:#d4e0f0;--accent:#205bb1}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;line-height:1.7}a{color:var(--accent)}a:focus-visible{outline:3px solid #075dcc;outline-offset:4px}.wrap{max-width:1030px;padding:0 28px;margin:auto}header{border-bottom:1px solid var(--line)}header .wrap{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}header a{text-decoration:none;font-weight:750}header .home{font-size:15px}main{padding:65px 0 100px}.eyebrow{font-size:13px;color:var(--accent);font-weight:800;letter-spacing:.12em;text-transform:uppercase}h1{font-size:clamp(40px,7vw,70px);letter-spacing:-.055em;line-height:1.14;margin:14px 0 17px}h2{font-size:24px;letter-spacing:-.035em;margin:48px 0 17px}h3{font-size:19px;letter-spacing:-.025em;margin:0 0 8px}.lead{font-size:19px;max-width:790px;word-break:keep-all}.notice{margin:36px 0 30px;padding:23px 26px;background:#e1edff;border-radius:12px;color:#274b7f}.notice strong{display:block;color:var(--ink);margin-bottom:5px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.item,.section,.meta{padding:24px;background:#fff;border:1px solid var(--line);border-radius:12px}.item{display:block;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}.item:hover{border-color:var(--accent);transform:translateY(-2px)}.item strong{display:block;font-size:22px}.item span,.muted{color:var(--muted);font-size:15px}.tag{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.07em}.back{display:inline-block;margin-top:38px;font-weight:750;text-decoration:none}.back:hover{text-decoration:underline}.meta{margin:27px 0}.meta dl{display:grid;grid-template-columns:155px 1fr;gap:9px 16px;margin:0}.meta dt{font-weight:750}.meta dd{margin:0;overflow-wrap:anywhere}.section{margin:16px 0}.section p{margin:0;word-break:keep-all}.section p+p{margin-top:10px}.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:#fff}table{width:100%;border-collapse:collapse;min-width:690px}th,td{text-align:left;vertical-align:top;padding:15px;border-bottom:1px solid var(--line)}th{background:#e1edff}tr:last-child td{border-bottom:0}.nav{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0}.nav a{padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:#fff;text-decoration:none}.nav a[aria-current=page]{background:var(--accent);color:#fff}.small{font-size:14px;color:var(--muted)}@media(max-width:620px){.grid{grid-template-columns:1fr}main{padding:48px 0 75px}.wrap{padding:0 20px}.meta dl{grid-template-columns:1fr;gap:0}.meta dd{margin-bottom:11px}.item,.section,.meta{padding:19px}}header{background:#172f55;border-color:#304a70}header a{color:#f7faff}header a:hover{color:#a8d5ff}.hero{background:#172f55;color:#fff;border-bottom:1px solid #304a70;padding:60px 0 56px}.hero .eyebrow{color:#9bccff}.hero h1{color:#fff;margin-bottom:12px}.hero .lead{color:#dbe7f7;margin:0;max-width:850px}main.wrap{padding-top:42px}@media(max-width:620px){.hero{padding:42px 0 40px}main.wrap{padding-top:28px}}
-/* Detail-page reading layout: unboxed prose with a heading marker, not stacked cards. */
-body.paper-page{background:#fff}
-.paper-page main.wrap{padding-top:36px;padding-bottom:90px}
-.paper-page main > section{background:transparent;border:0;border-radius:0;padding:0;margin:0 0 43px}
-.paper-page main > section > h2{border-left:5px solid #2866cb;padding-left:14px;margin:0 0 18px;font-size:25px;line-height:1.35;color:#14294b}
-.paper-page main > section p{font-size:17px;line-height:1.88;word-break:keep-all;margin:0}
-.paper-page main > section p+p{margin-top:14px}
-.paper-page main > section .section{border:0;background:transparent;border-radius:0;padding:0;margin:0}
-.paper-page main > section .section p+p{margin-top:14px}
-.paper-page .meta{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 24px;margin:24px 0 42px}
-.paper-page .nav{gap:6px 20px;border-bottom:1px solid var(--line);padding-bottom:12px;margin:22px 0}
-.paper-page .nav a,.paper-page .nav a[aria-current=page]{background:transparent;border:0;border-radius:0;color:var(--accent);padding:4px 0;font-weight:650}
-.paper-page .nav a[aria-current=page]{color:#14294b;border-bottom:2px solid #2866cb}
-.paper-page .nav a:hover{text-decoration:underline;text-underline-offset:4px}
-.paper-page .table-wrap{margin-top:4px}
-@media(max-width:620px){.paper-page main.wrap{padding-top:28px;padding-bottom:70px}.paper-page main > section > h2{font-size:22px}.paper-page main > section p{font-size:16px;line-height:1.8}.paper-page .nav{gap:5px 15px}}
-</style></head><body class="paper-page"><header><div class="wrap"><a href="../main.html">TJ Webpage</a><a class="home" href="index.html">← 목록으로</a></div></header><section class="hero"><div class="wrap"><div class="eyebrow">01 / RESEARCH · 패턴 조건부 Transformer</div><h1>PagPassGPT</h1><p class="lead">PagPassGPT: Pattern Guided Password Guessing via Generative Pretrained Transformer</p></div></section><main class="wrap"><nav aria-label="모델 페이지 이동" class="nav"><a href="pcfg.html">PCFG</a><a href="markov.html">Markov</a><a href="omen.html">OMEN</a><a href="fla.html">FLA</a><a href="passgan.html">PassGAN</a><a href="passgpt.html">PassGPT</a><a aria-current="page" href="pagpassgpt.html">PagPassGPT</a></nav><div class="meta"><dl><dt>논문 제목</dt><dd>PagPassGPT: Pattern Guided Password Guessing via Generative Pretrained Transformer</dd><dt>저자</dt><dd>Xingyu Su, Xiaojie Zhu, Yang Li, Yong Li, Chi Chen, Paulo Esteves-Veríssimo</dd><dt>발표/출판</dt><dd>2024 · IEEE/IFIP DSN</dd><dt>식별자</dt><dd>arXiv:2404.04886</dd><dt>확인 범위</dt><dd>원문 문제·방법·평가·한계 확인 · PDF §§I, III–V</dd><dt>원문</dt><dd><a href="https://arxiv.org/pdf/2404.04886v2" rel="noopener noreferrer" target="_blank">원문 PDF ↗</a></dd></dl></div><section><h2>TL;DR</h2><div class="section"><p>PagPassGPT는 비밀번호의 문자 유형 패턴을 입력 앞에 붙여 조건부 다음 문자 분포를 학습합니다. D&amp;C-GEN은 패턴·접두사별 비중첩 하위 작업으로 중복 생성을 줄입니다. RockYou의 논문 설정에서 PassGPT보다 적중률이 높았지만, 다른 논문의 수치와 직접 비교해서는 안 됩니다. 학습 단계의 패턴 조건화와 생성 단계의 중복 완화가 각각 맡은 역할을 분리해 살펴봅니다.</p></div></section><section><h2>연구 배경 및 필요성</h2><div class="section"><p>생성 시 문자 필터만 적용하면 패턴은 맞더라도 어색한 후보가 나올 수 있고, 반복 샘플링으로 중복이 발생할 수 있습니다. 연구 질문은 학습 시 패턴을 조건으로 익히고 생성 작업을 나누면 후보 품질과 중복률이 개선되는지를 묻는 것입니다.</p><p>PassGPT의 생성 시 토큰 필터링은 패턴을 맞추더라도 모델이 원래 예상하던 문자열의 흐름을 끊을 수 있다는 문제의식에서 출발합니다(§I-A). 독립 샘플링 과정에서 같은 후보가 반복되면 정해진 추측 예산에 비해 실제로 시도하는 서로 다른 후보가 줄어듭니다. PagPassGPT는 패턴을 예측 문맥에 포함하는 학습과 생성 작업 분할을 각각 이 두 문제의 대응으로 제시합니다(§§I-B, III).</p></div></section><section><h2>관련 연구와 차이점</h2><div class="section"><p>PassGPT guided generation은 기존 모델의 샘플링 허용 토큰을 제한합니다. PagPassGPT는 패턴 토큰을 학습 입력에 포함하고 P(password | pattern)을 모델링합니다. PCFG는 패턴·terminal 빈도를 따로 추정합니다.</p><p>PassGPT guided generation은 비밀번호만 학습한 모델의 샘플링에서 허용 문자 집합을 제한하지만, PagPassGPT는 패턴 토큰을 비밀번호 앞에 놓고 패턴 조건부 문자 분포를 학습한다(PagPassGPT §§I-A–B, III-B; PassGPT §4.3). PCFG에서 문자 종류의 연속 구간 패턴을 추출하지만, 패턴별 terminal 빈도를 조합하는 PCFG 자체와 같은 생성 모델은 아니다(§§II-C, III-B). D&amp;C-GEN은 조건부 GPT의 학습 방식과 별개로 후보 생성 예산 및 접두사 작업을 분할하는 단계입니다(§III-C).</p></div></section><section><h2>핵심 기여</h2><div class="section"><p>패턴 조건부 GPT와 중복을 줄이려는 divide-and-conquer 후보 생성 D&amp;C-GEN을 제시합니다(§III-B–C). 패턴 조건의 성능과 작업 분할의 효과는 구분해 해석해야 합니다.</p><p>PCFG식 패턴을 앞쪽 문맥으로 주는 GPT 계열 모델로 비밀번호 조건부 생성 방법을 제안합니다(§III-B). 별도의 D&amp;C-GEN은 패턴 확률로 후보 예산을 나눈 뒤 접두사별 하위 작업으로 재귀적으로 분할하여 서로 다른 작업 간 중복을 줄입니다(§III-C, Algorithm 1). 논문 안의 패턴 유도 시험과 일반 trawling 시험은 서로 다른 평가이므로 패턴 학습의 기여와 작업 분할의 기여를 분리해서 읽어야 합니다(§§IV-C–D).</p></div></section><section><h2>제안 방법론</h2><div class="section"><p>입력: PCFG에서 추출한 문자 유형·연속 구간 패턴과 학습 비밀번호 → BOS–pattern–SEP–password–EOS 시퀀스로 다음 토큰 학습 → 패턴 접두 입력에서 후보 생성 → D&amp;C-GEN이 패턴/접두사별 비중첩 하위 작업으로 예산 분할(§III, Algorithm 1).</p><p>각 학습 비밀번호에서 문자·숫자·특수문자의 연속 구간과 길이로 구성된 패턴을 추출하고, &lt;BOS&gt;–패턴–&lt;SEP&gt;–비밀번호–&lt;EOS&gt; 순서의 시퀀스를 자기회귀적으로 학습합니다(§III-B, Figs. 4–5). 패턴 지정 생성에서는 &lt;BOS&gt;–패턴–&lt;SEP&gt;를 문맥으로 넣고 다음 문자를 계속 예측하므로 학습된 분포가 패턴을 고려하지만, 패턴 입력만으로 모든 출력의 엄격한 일치를 자동 보장한다고 가정해서는 안 됩니다(§III-B). D&amp;C-GEN은 패턴 확률에 따라 배분한 작업이 임계값을 넘으면 다음 토큰 확률로 접두사별 비중첩 작업으로 다시 나누고, 작은 작업에서 후보를 생성합니다(§III-C, Algorithm 1).</p></div></section><section><h2>실험 설정</h2><div class="section"><p>RockYou·LinkedIn에서 4–12자 및 허용 ASCII 문자로 정제하고 학습/검증/시험 분할. 같은 논문의 trawling 시험에서 PassGPT, PagPassGPT 및 D&amp;C 적용판을 비교했습니다(§IV).</p><p>RockYou와 LinkedIn은 중복·비가시 ASCII·비ASCII 등을 정제하고 길이를 제한한 뒤 학습·검증·시험으로 나누며, phpBB·MySpace·Yahoo!는 다른 사이트로의 일반화 평가에 사용합니다(§IV-A). 패턴 지정 시험은 RockYou 시험 집합의 패턴을 기준으로 동일한 패턴별 후보 예산에서 PassGPT의 필터링 방식과 PagPassGPT를 비교합니다(§IV-C). 별도의 RockYou trawling 시험에서는 PassGPT, PagPassGPT 단독 생성, D&amp;C-GEN 적용 생성을 같은 논문의 기준으로 비교하며 시험 적중은 생성 후보와 시험 비밀번호를 중복 제거하여 산출합니다(§IV-D, Table IV).</p></div></section><section><h2>주요 결과</h2><div class="table-wrap"><table><thead><tr><th>평가 조건</th><th>확인된 결과</th><th>원문 근거</th></tr></thead><tbody><tr><td>RockYou trawling · 10억 회 추측</td><td>PassGPT 41.93% / PagPassGPT 48.75% / PagPassGPT+D&amp;C 53.63%</td><td>Table IV, PDF p. 9</td></tr><tr><td>같은 후보 예산의 중복률</td><td>PassGPT 34.5% / PagPassGPT+D&amp;C 9.28%</td><td>§IV-D, Fig. 10 설명, PDF p. 11</td></tr></tbody></table></div><p>Table IV의 세 모델은 같은 논문 안의 시험 조건을 기준으로 한 비교입니다. 적중률 증가와 중복률 감소가 함께 관측되었어도 패턴 학습과 작업 분할의 기여를 하나의 숫자로 합쳐서는 안 됩니다.</p></section><section><h2>비판적 평가</h2><div class="section"><p>논문의 패턴은 PCFG 추출 규칙 및 학습 분포에 의존합니다. 길이·문자 집합을 넓히려면 재학습이 필요할 수 있고, D&amp;C-GEN 분할에도 시간이 듭니다(§V). PassGPT 원 논문의 RockYou 수치와는 분할·전처리가 다를 수 있어 단순 병렬 비교가 불가능합니다.</p><p>이 논문의 패턴은 PCFG식 문자 종류·연속 길이에 한정되므로 다른 위치·지역 범주 조건으로 바로 일반화할 수 없습니다(§V). D&amp;C-GEN은 서로 다른 하위 작업 간 후보 공간을 겹치지 않게 하지만 같은 말단 작업에서 반복 후보가 생길 수 있으며, 임계값을 낮추면 분할 비용이 늘어납니다(§III-C, §V). 본 논문의 PassGPT 비교는 이 논문의 정제·분할에서 수행된 것이므로 PassGPT 원 논문 Table 3의 적중률을 가져와 직접 크기 비교하는 것은 부적절합니다(§IV-A–D; PassGPT §4.1).</p></div></section><section><h2>향후 연구 방향</h2><p>패턴을 학습 입력으로 사용하는 효과와 D&amp;C-GEN의 작업 분할 효과를 구분하려면 동일한 전처리·학습 자료·추측 횟수에서 조건부 모델의 일반 샘플링과 D&amp;C-GEN 적용 결과를 각각 비교할 수 있습니다. 조건 일치율, 작업 간·작업 내 중복률, 고유 후보 적중률을 따로 보고해야 어느 단계가 결과에 기여했는지 확인할 수 있습니다.</p><p>PCFG식 연속 구간 패턴 밖의 형태 조건이나 다른 사이트 자료로 확장할 때에는 패턴 정의의 적용 가능성과 분할 비용을 다시 검증해야 합니다. 패턴을 지정했을 때 모든 출력이 실제로 해당 패턴에 맞는지 검사하고, 분할 임계값에 따른 생성 시간과 후보 중복의 변화를 측정하는 방향이 유용합니다. 이는 제안된 평가이며 원 논문의 관찰 결과와 구별해야 합니다.</p></section><section><h2>결론</h2><div class="section"><p>PagPassGPT는 패턴 조건 학습과 D&amp;C-GEN 분할을 통해 해당 논문 설정에서 적중과 중복 지표를 개선했습니다. 패턴 정의·전처리·추측 예산의 영향을 통제해야 다른 연구에 적용할 수 있습니다.</p></div><p>해석할 때에는 위의 실험에서 확인한 효과와 다른 자료·예산에 적용할 때의 가정을 분리해야 합니다. 새로운 연구에 재사용한다면 원문 전처리와 평가 단위를 먼저 맞춘 뒤 차이를 검증하는 것이 안전합니다.</p></section><section><h2>배경지식으로 알아야 할 단어</h2><div class="section"><p><strong>pattern conditioning</strong> — 패턴 토큰을 입력으로 주어 조건부 분포를 학습하는 방식</p><p><strong>D&amp;C-GEN</strong> — 후보 생성 작업을 겹치지 않는 하위 작업으로 나누는 방식</p><p><strong>trawling</strong> — 특정 사용자 정보 없이 일반적인 비밀번호 분포를 이용하는 추측</p></div></section><section><h2>출처 확인 메모</h2><div class="section"><p>원문 문제·방법·평가·한계 확인 · PDF §§I, III–V. 위 수치의 해당 표·절은 결과표에 기재했습니다. 같은 논문 안에서의 10억 회 결과만 같은 행에 비교했습니다. 원 PassGPT 논문의 41.86%와 이 논문의 41.93%는 서로 다른 실험 설정입니다.</p><p>원문에 없는 세부 설정이나 비교 가능성은 추정해 채우지 않았습니다. <a href="https://arxiv.org/pdf/2404.04886v2" rel="noopener noreferrer" target="_blank">원문 PDF에서 확인 ↗</a></p></div></section><nav aria-label="모델 페이지 이동" class="nav"><a href="pcfg.html">PCFG</a><a href="markov.html">Markov</a><a href="omen.html">OMEN</a><a href="fla.html">FLA</a><a href="passgan.html">PassGAN</a><a href="passgpt.html">PassGPT</a><a aria-current="page" href="pagpassgpt.html">PagPassGPT</a></nav><a class="back" href="index.html">← 논문 요약 목록</a></main></body></html>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>PagPassGPT 논문 요약 | TJ Webpage</title>
+<link rel="icon" type="image/svg+xml" href="../assets/tj-mark.svg">
+<style>
+:root {
+  color-scheme:light; --navy:#172f55; --ice:#f2f6fc; --ink:#20344e; --muted:#465b77;
+  --blue:#174f9c; --line:#cfdded; --panel:#e4efff; --gutter:clamp(18px,4.6vw,56px);
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--ice); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; word-break:keep-all; overflow-wrap:anywhere }
+.wrap { width:min(1080px,100% - 2 * var(--gutter)); margin-inline:auto }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1,h2,h3 { color:var(--navy); letter-spacing:-.035em; line-height:1.36; text-wrap:balance }
+h1 { font-size:clamp(2rem,4vw,3rem); line-height:1.2 }
+h2 { font-size:clamp(1.3rem,2.3vw,1.65rem) }
+a { color:var(--blue); text-underline-offset:.22em }
+a:hover { color:#113c78 }
+:focus-visible { outline:3px solid #095cbc; outline-offset:3px }
+[id] { scroll-margin-top:20px }
+header { border-bottom:1px solid #365176; background:var(--navy) }
+header :focus-visible { outline-color:#a8d5ff }
+header .wrap,footer .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+header .wrap { min-height:74px; padding-block:8px }
+header a,.action,.back,.top-link { display:inline-flex; gap:10px; align-items:center; min-height:44px; text-decoration:none; font-weight:700; font-size:.9375rem }
+.brand { color:white; font-size:1.18rem; font-weight:800; letter-spacing:-.04em }
+.brand:hover { color:var(--panel) }
+.brand-mark { width:36px; height:36px }
+.home,.top-link,.back { border:1px solid #b7cce8; border-radius:9px; padding:6px 15px; background:white }
+.home:hover,.top-link:hover,.back:hover { background:var(--ice); border-color:var(--blue) }
+.hero { padding-block:clamp(28px,4vw,48px); background:var(--navy) }
+.hero h1 { color:white }
+.hero .eyebrow { color:#b4d4ff }
+.hero p { color:#e2edfc; margin-top:14px; max-width:48rem; line-height:1.75 }
+.eyebrow { color:var(--blue); font-size:.8125rem; font-weight:750; letter-spacing:.07em; margin-bottom:10px }
+.action { background:var(--navy); color:white; border-radius:9px; padding:10px 18px; gap:20px; justify-content:space-between }
+.action:hover { background:var(--blue); color:white }
+main.wrap,.work { padding-block:clamp(26px,4vw,46px) clamp(44px,7vw,80px) }
+footer .wrap { border-top:1px solid var(--line); padding-block:24px 32px; color:var(--muted); font-size:.85rem }
+footer strong { color:var(--navy) }
+@media (max-width:600px) {
+  header .wrap { min-height:64px; gap:6px }
+  .brand { font-size:1.02rem; gap:7px }
+  .brand-mark { width:31px; height:31px }
+  .home { font-size:.875rem; padding-inline:10px }
+  .hero p { font-size:.96rem }
+  footer .wrap { gap:8px; font-size:.8125rem }
+}
+
+body { background:white }
+.reader { display:grid; grid-template-columns:254px minmax(0,1fr); gap:clamp(30px,4vw,60px); align-items:start }
+.contents { background:var(--ice); border:1px solid var(--line); border-radius:12px; padding:6px 14px; position:sticky; top:18px; max-height:calc(100vh - 36px); overflow:auto }
+summary { padding:10px 4px; cursor:pointer; font-weight:750; color:var(--navy); min-height:46px }
+.contents-list { border-top:1px solid var(--line); padding-block:6px }
+.contents-list a { display:flex; align-items:baseline; gap:11px; padding:10px 5px; min-height:44px; color:var(--ink); font-weight:550; text-decoration:none; font-size:.91rem; line-height:1.6 }
+.contents-list a:hover { text-decoration:underline; color:var(--blue) }
+.contents-list .num { flex:none; white-space:nowrap; min-width:2.2ch }
+.contents-list a span[aria-hidden] { flex:none }
+.num,.section-no { font-size:.83rem; font-weight:750; font-variant-numeric:tabular-nums; color:var(--blue) }
+.contents-list a span:last-child[aria-hidden] { margin-left:auto }
+.reading { min-width:0; line-height:1.85 }
+.reading > section { margin-block:42px; padding-top:28px; border-top:1px solid var(--line) }
+.reading h2 { margin-bottom:14px }
+.reading > section:target h2 { color:var(--blue) }
+@media (max-width:930px) {
+  .reader { grid-template-columns:minmax(0,1fr); gap:26px }
+  .contents { position:static; max-height:none; overflow:visible }
+  .contents-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px }
+  .reading > section { margin-block:30px; padding-top:22px }
+}
+@media (max-width:600px) {
+  .contents { padding-inline:12px }
+  .contents-list { column-gap:10px }
+  .contents-list a { gap:6px; padding:10px 3px; font-size:.875rem }
+}
+@media (max-width:359px) { .contents-list { grid-template-columns:1fr } }
+
+.nav,.pager { display:flex; align-items:center; flex-wrap:wrap; gap:5px 14px; margin-bottom:30px; padding-bottom:12px; border-bottom:1px solid var(--line) }
+.nav a { display:inline-flex; min-height:44px; align-items:center; font-size:.94rem; font-weight:650; padding:6px; color:var(--muted); text-decoration:none }
+.nav a:hover { text-decoration:underline }
+.nav [aria-current] { background:var(--navy); color:white; padding-inline:14px; border-radius:8px }
+.meta dl { display:grid; grid-template-columns:6.2rem minmax(0,1fr); gap:11px 18px; font-size:.96rem; line-height:1.65 }
+dt { color:var(--muted); font-weight:650 }
+dd:first-of-type { font-size:1.1rem; font-weight:700; color:var(--navy) }
+.reading section p { line-height:1.88; font-size:1.055rem }
+.reading section p + p { margin-top:14px }
+.reading section h2 { display:flex; gap:12px; align-items:baseline }
+.reading section h2::before { content:attr(data-number); color:var(--blue); font-size:1rem; font-variant-numeric:tabular-nums }
+.chapter-home { display:none }
+.table-wrap { margin:18px 0; overflow-x:auto; border:1px solid var(--line); border-radius:10px }
+table { border-collapse:collapse; width:100%; min-width:550px; text-align:left; line-height:1.65; font-variant-numeric:tabular-nums; font-size:.96rem }
+th,td { padding:13px 16px; vertical-align:top }
+th { color:var(--navy); background:var(--panel) }
+td { border-top:1px solid var(--line) }
+tr:nth-child(even) { background:var(--ice) }
+.scroll-hint { display:none }
+.pager { justify-content:space-between; border:0; padding:0; gap:10px }
+.pager [rel=next] { margin-left:auto }
+.pager [rel=prev] { background:var(--ice); color:var(--blue) }
+.pager [rel=prev]:hover { background:var(--panel) }
+@media (max-width:930px) {
+  .chapter-home { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; font-size:.9rem; font-weight:650 }
+  .nav { gap:2px 8px; margin-bottom:20px }
+  .reading section p { font-size:1rem; line-height:1.8 }
+}
+@media (max-width:620px) {
+  .meta dl { grid-template-columns:4.8rem minmax(0,1fr); gap:12px; font-size:.91rem }
+  dd:first-of-type { font-size:1rem }
+  .scroll-hint { display:block; font-size:.875rem; color:var(--muted) }
+  .table-wrap { margin-top:9px }
+  .pager .action { font-size:.875rem; padding-inline:11px; gap:6px }
+  .nav a { font-size:.875rem }
+}
+</style></head><body class="paper-page"><header><div class="wrap"><a class="brand" href="../main.html" aria-label="TJ Webpage 홈"><img class="brand-mark" src="../assets/tj-mark.svg" width="42" height="42" alt=""><span>TJ Webpage</span></a><a class="home" href="index.html">← 논문 목록</a></div></header><section class="hero"><div class="wrap"><div class="eyebrow">01 / RESEARCH · 패턴 조건부 Transformer</div><h1>PagPassGPT</h1><p class="lead">PagPassGPT: Pattern Guided Password Guessing via Generative Pretrained Transformer</p></div></section>
+<main class="wrap"><nav aria-label="모델 페이지 이동" class="nav"><a href="pcfg.html">PCFG</a><a href="markov.html">Markov</a><a href="omen.html">OMEN</a><a href="fla.html">FLA</a><a href="passgan.html">PassGAN</a><a href="passgpt.html">PassGPT</a><a aria-current="page" href="pagpassgpt.html">PagPassGPT</a></nav>
+<div class="reader">
+<nav class="contents" id="contents" aria-label="논문 목차">
+<details open><summary>목차</summary><div class="contents-list">
+<a href="#part-1"><span class="num">01</span><span>TL;DR</span></a>
+<a href="#part-2"><span class="num">02</span><span>연구 배경 및 필요성</span></a>
+<a href="#part-3"><span class="num">03</span><span>관련 연구와 차이점</span></a>
+<a href="#part-4"><span class="num">04</span><span>핵심 기여</span></a>
+<a href="#part-5"><span class="num">05</span><span>제안 방법론</span></a>
+<a href="#part-6"><span class="num">06</span><span>실험 설정</span></a>
+<a href="#part-7"><span class="num">07</span><span>주요 결과</span></a>
+<a href="#part-8"><span class="num">08</span><span>비판적 평가</span></a>
+<a href="#part-9"><span class="num">09</span><span>향후 연구 방향</span></a>
+<a href="#part-10"><span class="num">10</span><span>결론</span></a>
+<a href="#part-11"><span class="num">11</span><span>배경지식으로 알아야 할 단어</span></a>
+<a href="#part-12"><span class="num">12</span><span>출처 확인 메모</span></a>
+</div></details></nav>
+<div class="reading">
+<div class="meta"><dl><dt>논문 제목</dt><dd>PagPassGPT: Pattern Guided Password Guessing via Generative Pretrained Transformer</dd><dt>저자</dt><dd>Xingyu Su, Xiaojie Zhu, Yang Li, Yong Li, Chi Chen, Paulo Esteves-Veríssimo</dd><dt>발표/출판</dt><dd>2024 · IEEE/IFIP DSN</dd><dt>식별자</dt><dd>arXiv:2404.04886</dd><dt>확인 범위</dt><dd>원문 문제·방법·평가·한계 확인 · PDF §§I, III–V</dd><dt>원문</dt><dd><a href="https://arxiv.org/pdf/2404.04886v2" rel="noopener noreferrer" target="_blank">원문 PDF ↗</a></dd></dl></div>
+<section id="part-1"><h2 data-number="01">TL;DR</h2><div class="section"><p>PagPassGPT는 비밀번호의 문자 유형 패턴을 입력 앞에 붙여 조건부 다음 문자 분포를 학습합니다. D&amp;C-GEN은 패턴·접두사별 비중첩 하위 작업으로 중복 생성을 줄입니다. RockYou의 논문 설정에서 PassGPT보다 적중률이 높았지만, 다른 논문의 수치와 직접 비교해서는 안 됩니다. 학습 단계의 패턴 조건화와 생성 단계의 중복 완화가 각각 맡은 역할을 분리해 살펴봅니다.</p></div><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-2"><h2 data-number="02">연구 배경 및 필요성</h2><div class="section"><p>생성 시 문자 필터만 적용하면 패턴은 맞더라도 어색한 후보가 나올 수 있고, 반복 샘플링으로 중복이 발생할 수 있습니다. 연구 질문은 학습 시 패턴을 조건으로 익히고 생성 작업을 나누면 후보 품질과 중복률이 개선되는지를 묻는 것입니다.</p><p>PassGPT의 생성 시 토큰 필터링은 패턴을 맞추더라도 모델이 원래 예상하던 문자열의 흐름을 끊을 수 있다는 문제의식에서 출발합니다(§I-A). 독립 샘플링 과정에서 같은 후보가 반복되면 정해진 추측 예산에 비해 실제로 시도하는 서로 다른 후보가 줄어듭니다. PagPassGPT는 패턴을 예측 문맥에 포함하는 학습과 생성 작업 분할을 각각 이 두 문제의 대응으로 제시합니다(§§I-B, III).</p></div><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-3"><h2 data-number="03">관련 연구와 차이점</h2><div class="section"><p>PassGPT guided generation은 기존 모델의 샘플링 허용 토큰을 제한합니다. PagPassGPT는 패턴 토큰을 학습 입력에 포함하고 P(password | pattern)을 모델링합니다. PCFG는 패턴·terminal 빈도를 따로 추정합니다.</p><p>PassGPT guided generation은 비밀번호만 학습한 모델의 샘플링에서 허용 문자 집합을 제한하지만, PagPassGPT는 패턴 토큰을 비밀번호 앞에 놓고 패턴 조건부 문자 분포를 학습한다(PagPassGPT §§I-A–B, III-B; PassGPT §4.3). PCFG에서 문자 종류의 연속 구간 패턴을 추출하지만, 패턴별 terminal 빈도를 조합하는 PCFG 자체와 같은 생성 모델은 아니다(§§II-C, III-B). D&amp;C-GEN은 조건부 GPT의 학습 방식과 별개로 후보 생성 예산 및 접두사 작업을 분할하는 단계입니다(§III-C).</p></div><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-4"><h2 data-number="04">핵심 기여</h2><div class="section"><p>패턴 조건부 GPT와 중복을 줄이려는 divide-and-conquer 후보 생성 D&amp;C-GEN을 제시합니다(§III-B–C). 패턴 조건의 성능과 작업 분할의 효과는 구분해 해석해야 합니다.</p><p>PCFG식 패턴을 앞쪽 문맥으로 주는 GPT 계열 모델로 비밀번호 조건부 생성 방법을 제안합니다(§III-B). 별도의 D&amp;C-GEN은 패턴 확률로 후보 예산을 나눈 뒤 접두사별 하위 작업으로 재귀적으로 분할하여 서로 다른 작업 간 중복을 줄입니다(§III-C, Algorithm 1). 논문 안의 패턴 유도 시험과 일반 trawling 시험은 서로 다른 평가이므로 패턴 학습의 기여와 작업 분할의 기여를 분리해서 읽어야 합니다(§§IV-C–D).</p></div><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-5"><h2 data-number="05">제안 방법론</h2><div class="section"><p>입력: PCFG에서 추출한 문자 유형·연속 구간 패턴과 학습 비밀번호 → BOS–pattern–SEP–password–EOS 시퀀스로 다음 토큰 학습 → 패턴 접두 입력에서 후보 생성 → D&amp;C-GEN이 패턴/접두사별 비중첩 하위 작업으로 예산 분할(§III, Algorithm 1).</p><p>각 학습 비밀번호에서 문자·숫자·특수문자의 연속 구간과 길이로 구성된 패턴을 추출하고, &lt;BOS&gt;–패턴–&lt;SEP&gt;–비밀번호–&lt;EOS&gt; 순서의 시퀀스를 자기회귀적으로 학습합니다(§III-B, Figs. 4–5). 패턴 지정 생성에서는 &lt;BOS&gt;–패턴–&lt;SEP&gt;를 문맥으로 넣고 다음 문자를 계속 예측하므로 학습된 분포가 패턴을 고려하지만, 패턴 입력만으로 모든 출력의 엄격한 일치를 자동 보장한다고 가정해서는 안 됩니다(§III-B). D&amp;C-GEN은 패턴 확률에 따라 배분한 작업이 임계값을 넘으면 다음 토큰 확률로 접두사별 비중첩 작업으로 다시 나누고, 작은 작업에서 후보를 생성합니다(§III-C, Algorithm 1).</p></div><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-6"><h2 data-number="06">실험 설정</h2><div class="section"><p>RockYou·LinkedIn에서 4–12자 및 허용 ASCII 문자로 정제하고 학습/검증/시험 분할. 같은 논문의 trawling 시험에서 PassGPT, PagPassGPT 및 D&amp;C 적용판을 비교했습니다(§IV).</p><p>RockYou와 LinkedIn은 중복·비가시 ASCII·비ASCII 등을 정제하고 길이를 제한한 뒤 학습·검증·시험으로 나누며, phpBB·MySpace·Yahoo!는 다른 사이트로의 일반화 평가에 사용합니다(§IV-A). 패턴 지정 시험은 RockYou 시험 집합의 패턴을 기준으로 동일한 패턴별 후보 예산에서 PassGPT의 필터링 방식과 PagPassGPT를 비교합니다(§IV-C). 별도의 RockYou trawling 시험에서는 PassGPT, PagPassGPT 단독 생성, D&amp;C-GEN 적용 생성을 같은 논문의 기준으로 비교하며 시험 적중은 생성 후보와 시험 비밀번호를 중복 제거하여 산출합니다(§IV-D, Table IV).</p></div><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-7"><h2 data-number="07">주요 결과</h2><span class="scroll-hint">표를 좌우로 밀어 볼 수 있습니다.</span><div class="table-wrap" tabindex="0" role="region" aria-label="주요 결과 표"><table><thead><tr><th>평가 조건</th><th>확인된 결과</th><th>원문 근거</th></tr></thead><tbody><tr><td>RockYou trawling · 10억 회 추측</td><td>PassGPT 41.93% / PagPassGPT 48.75% / PagPassGPT+D&amp;C 53.63%</td><td>Table IV, PDF p. 9</td></tr><tr><td>같은 후보 예산의 중복률</td><td>PassGPT 34.5% / PagPassGPT+D&amp;C 9.28%</td><td>§IV-D, Fig. 10 설명, PDF p. 11</td></tr></tbody></table></div><p>Table IV의 세 모델은 같은 논문 안의 시험 조건을 기준으로 한 비교입니다. 적중률 증가와 중복률 감소가 함께 관측되었어도 패턴 학습과 작업 분할의 기여를 하나의 숫자로 합쳐서는 안 됩니다.</p><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-8"><h2 data-number="08">비판적 평가</h2><div class="section"><p>논문의 패턴은 PCFG 추출 규칙 및 학습 분포에 의존합니다. 길이·문자 집합을 넓히려면 재학습이 필요할 수 있고, D&amp;C-GEN 분할에도 시간이 듭니다(§V). PassGPT 원 논문의 RockYou 수치와는 분할·전처리가 다를 수 있어 단순 병렬 비교가 불가능합니다.</p><p>이 논문의 패턴은 PCFG식 문자 종류·연속 길이에 한정되므로 다른 위치·지역 범주 조건으로 바로 일반화할 수 없습니다(§V). D&amp;C-GEN은 서로 다른 하위 작업 간 후보 공간을 겹치지 않게 하지만 같은 말단 작업에서 반복 후보가 생길 수 있으며, 임계값을 낮추면 분할 비용이 늘어납니다(§III-C, §V). 본 논문의 PassGPT 비교는 이 논문의 정제·분할에서 수행된 것이므로 PassGPT 원 논문 Table 3의 적중률을 가져와 직접 크기 비교하는 것은 부적절합니다(§IV-A–D; PassGPT §4.1).</p></div><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-9"><h2 data-number="09">향후 연구 방향</h2><p>패턴을 학습 입력으로 사용하는 효과와 D&amp;C-GEN의 작업 분할 효과를 구분하려면 동일한 전처리·학습 자료·추측 횟수에서 조건부 모델의 일반 샘플링과 D&amp;C-GEN 적용 결과를 각각 비교할 수 있습니다. 조건 일치율, 작업 간·작업 내 중복률, 고유 후보 적중률을 따로 보고해야 어느 단계가 결과에 기여했는지 확인할 수 있습니다.</p><p>PCFG식 연속 구간 패턴 밖의 형태 조건이나 다른 사이트 자료로 확장할 때에는 패턴 정의의 적용 가능성과 분할 비용을 다시 검증해야 합니다. 패턴을 지정했을 때 모든 출력이 실제로 해당 패턴에 맞는지 검사하고, 분할 임계값에 따른 생성 시간과 후보 중복의 변화를 측정하는 방향이 유용합니다. 이는 제안된 평가이며 원 논문의 관찰 결과와 구별해야 합니다.</p><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-10"><h2 data-number="10">결론</h2><div class="section"><p>PagPassGPT는 패턴 조건 학습과 D&amp;C-GEN 분할을 통해 해당 논문 설정에서 적중과 중복 지표를 개선했습니다. 패턴 정의·전처리·추측 예산의 영향을 통제해야 다른 연구에 적용할 수 있습니다.</p></div><p>해석할 때에는 위의 실험에서 확인한 효과와 다른 자료·예산에 적용할 때의 가정을 분리해야 합니다. 새로운 연구에 재사용한다면 원문 전처리와 평가 단위를 먼저 맞춘 뒤 차이를 검증하는 것이 안전합니다.</p><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-11"><h2 data-number="11">배경지식으로 알아야 할 단어</h2><div class="section"><p><strong>pattern conditioning</strong> — 패턴 토큰을 입력으로 주어 조건부 분포를 학습하는 방식</p><p><strong>D&amp;C-GEN</strong> — 후보 생성 작업을 겹치지 않는 하위 작업으로 나누는 방식</p><p><strong>trawling</strong> — 특정 사용자 정보 없이 일반적인 비밀번호 분포를 이용하는 추측</p></div><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-12"><h2 data-number="12">출처 확인 메모</h2><div class="section"><p>원문 문제·방법·평가·한계 확인 · PDF §§I, III–V. 위 수치의 해당 표·절은 결과표에 기재했습니다. 같은 논문 안에서의 10억 회 결과만 같은 행에 비교했습니다. 원 PassGPT 논문의 41.86%와 이 논문의 41.93%는 서로 다른 실험 설정입니다.</p><p>원문에 없는 세부 설정이나 비교 가능성은 추정해 채우지 않았습니다. <a href="https://arxiv.org/pdf/2404.04886v2" rel="noopener noreferrer" target="_blank">원문 PDF에서 확인 ↗</a></p></div><a class="chapter-home" href="#contents">↑ 목차로</a></section>
+</div></div>
+<nav class="pager" aria-label="앞뒤 논문">
+<a class="action" rel="prev" href="passgpt.html">← 이전 · PassGPT</a>
+<a class="action" href="index.html">전체 논문 보기 →</a>
+</nav>
+<nav aria-label="모델 페이지 이동" class="nav"><a href="pcfg.html">PCFG</a><a href="markov.html">Markov</a><a href="omen.html">OMEN</a><a href="fla.html">FLA</a><a href="passgan.html">PassGAN</a><a href="passgpt.html">PassGPT</a><a aria-current="page" href="pagpassgpt.html">PagPassGPT</a></nav><a class="back" href="index.html">← 논문 요약 목록</a></main></body></html>
