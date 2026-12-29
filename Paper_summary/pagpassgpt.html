@@ -121,8 +121,26 @@ tr:nth-child(even) { background:var(--ice) }
   .pager .action { font-size:.875rem; padding-inline:11px; gap:6px }
   .nav a { font-size:.875rem }
 }
+
+.paper-switch { display:none }
+@media (max-width:760px) {
+  .paper-switch:not([hidden]) {
+    display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:46px;
+    padding:8px 14px; margin-bottom:14px; border:1px solid var(--line); border-radius:10px;
+    font:inherit; font-size:.9rem; font-weight:750; background:white; color:var(--navy); cursor:pointer;
+  }
+  .paper-switch span { display:flex; align-items:center; gap:9px; color:var(--blue); font-size:.875rem; font-weight:650 }
+  .paper-switch span::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg) }
+  .paper-switch[aria-expanded="true"] span::after { transform:translateY(2px) rotate(225deg) }
+  .paper-switch:not([hidden])[aria-expanded="false"] + .nav { display:none }
+  .paper-switch:not([hidden]) + .nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding-bottom:14px; margin-bottom:14px }
+  .paper-switch:not([hidden]) + .nav [aria-current] { display:none }
+  .paper-switch:not([hidden]) + .nav a { color:var(--blue); background:var(--ice); border-radius:8px }
+}
 </style></head><body class="paper-page"><header><div class="wrap"><a class="brand" href="../main.html" aria-label="TJ Webpage 홈"><img class="brand-mark" src="../assets/tj-mark.svg" width="42" height="42" alt=""><span>TJ Webpage</span></a><a class="home" href="index.html">← 논문 목록</a></div></header><section class="hero"><div class="wrap"><div class="eyebrow">01 / RESEARCH · 패턴 조건부 Transformer</div><h1>PagPassGPT</h1><p class="lead">PagPassGPT: Pattern Guided Password Guessing via Generative Pretrained Transformer</p></div></section>
-<main class="wrap"><nav aria-label="모델 페이지 이동" class="nav"><a href="pcfg.html">PCFG</a><a href="markov.html">Markov</a><a href="omen.html">OMEN</a><a href="fla.html">FLA</a><a href="passgan.html">PassGAN</a><a href="passgpt.html">PassGPT</a><a aria-current="page" href="pagpassgpt.html">PagPassGPT</a></nav>
+<main class="wrap">
+<button class="paper-switch" type="button" aria-controls="paper-links" aria-expanded="false" hidden>PagPassGPT <span>다른 논문 보기</span></button>
+<nav id="paper-links" aria-label="모델 페이지 이동" class="nav"><a href="pcfg.html">PCFG</a><a href="markov.html">Markov</a><a href="omen.html">OMEN</a><a href="fla.html">FLA</a><a href="passgan.html">PassGAN</a><a href="passgpt.html">PassGPT</a><a aria-current="page" href="pagpassgpt.html">PagPassGPT</a></nav>
 <div class="reader">
 <nav class="contents" id="contents" aria-label="논문 목차">
 <details>
@@ -164,6 +182,14 @@ tr:nth-child(even) { background:var(--ice) }
 <nav aria-label="모델 페이지 이동" class="nav"><a href="pcfg.html">PCFG</a><a href="markov.html">Markov</a><a href="omen.html">OMEN</a><a href="fla.html">FLA</a><a href="passgan.html">PassGAN</a><a href="passgpt.html">PassGPT</a><a aria-current="page" href="pagpassgpt.html">PagPassGPT</a></nav><a class="back" href="index.html">← 논문 요약 목록</a></main>
 <script>
 (() => {
+  const switcher = document.querySelector('.paper-switch');
+  switcher.addEventListener('click', () => {
+    const open = switcher.getAttribute('aria-expanded') === 'true';
+    switcher.setAttribute('aria-expanded', String(!open));
+    switcher.querySelector('span').textContent = open ? '다른 논문 보기' : '목록 닫기';
+  });
+  switcher.hidden = false;
+
   const toc = document.getElementById('contents');
   const details = toc.querySelector('details');
   const links = [...toc.querySelectorAll('a')];
