@@ -2,7 +2,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/tj-mark.svg">
 <style>
 :root {
-  color-scheme:light; --navy:#172f55; --ice:#f2f6fc; --ink:#20344e; --muted:#465b77;
+  color-scheme:light; --navy:#172f55; --sea:#245b91; --ice:#f2f6fc; --ink:#20344e; --muted:#465b77;
   --blue:#174f9c; --line:#cfdded; --panel:#e4efff; --gutter:clamp(18px,4.6vw,56px);
 }
 * { box-sizing:border-box }
@@ -16,24 +16,19 @@ a { color:var(--blue); text-underline-offset:.22em }
 a:hover { color:#113c78 }
 :focus-visible { outline:3px solid #095cbc; outline-offset:3px }
 [id] { scroll-margin-top:20px }
-header { border-bottom:1px solid #365176; background:var(--navy) }
-header :focus-visible { outline-color:#a8d5ff }
+header { border-bottom:1px solid #ffffff40; background:var(--sea) }
+header :focus-visible { outline-color:white }
 header .wrap,footer .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
 header .wrap { min-height:74px; padding-block:8px }
-header a,.action,.back,.top-link { display:inline-flex; gap:10px; align-items:center; min-height:44px; text-decoration:none; font-weight:700; font-size:.9375rem }
+header a { display:inline-flex; gap:10px; align-items:center; min-height:44px; text-decoration:none; font-weight:700; font-size:.9375rem }
 .brand { color:white; font-size:1.18rem; font-weight:800; letter-spacing:-.04em }
 .brand:hover { color:var(--panel) }
-.brand-mark { width:36px; height:36px }
-.home,.top-link,.back { border:1px solid #b7cce8; border-radius:9px; padding:6px 15px; background:white }
-.home:hover,.top-link:hover,.back:hover { background:var(--ice); border-color:var(--blue) }
-.hero { padding-block:clamp(28px,4vw,48px); background:var(--navy) }
+.brand-mark { width:36px; height:36px; border-radius:25%; box-shadow:0 0 0 1px #ffffff75 }
+.home { border:1px solid #b7cce8; border-radius:9px; padding:6px 15px; background:white }
+.home:hover { background:var(--ice); border-color:var(--blue) }
+.hero { padding-block:clamp(20px,3.2vw,36px); background:var(--sea) }
 .hero h1 { color:white }
-.hero .eyebrow { color:#b4d4ff }
-.hero p { color:#e2edfc; margin-top:14px; max-width:48rem; line-height:1.75 }
-.eyebrow { color:var(--blue); font-size:.8125rem; font-weight:750; letter-spacing:.07em; margin-bottom:10px }
-.action { background:var(--navy); color:white; border-radius:9px; padding:10px 18px; gap:20px; justify-content:space-between }
-.action:hover { background:var(--blue); color:white }
-main.wrap,.work { padding-block:clamp(26px,4vw,46px) clamp(44px,7vw,80px) }
+main.wrap { padding-block:clamp(26px,4vw,46px) clamp(44px,7vw,80px) }
 footer .wrap { border-top:1px solid var(--line); padding-block:24px 32px; color:var(--muted); font-size:.85rem }
 footer strong { color:var(--navy) }
 @media (max-width:600px) {
@@ -41,37 +36,120 @@ footer strong { color:var(--navy) }
   .brand { font-size:1.02rem; gap:7px }
   .brand-mark { width:31px; height:31px }
   .home { font-size:.875rem; padding-inline:10px }
-  .hero p { font-size:.96rem }
   footer .wrap { gap:8px; font-size:.8125rem }
 }
 
-.grid { display:grid; grid-template-columns:minmax(0,1fr); background:white; margin-top:20px; border:1px solid var(--line); border-radius:14px }
-.item { display:grid; align-items:center; gap:22px; padding:20px 26px; grid-template-columns:10rem 13.5rem minmax(0,1fr) 22px; text-decoration:none }
-.item + .item { border-top:1px solid var(--line) }
-.item:first-child { border-radius:14px 14px 0 0 }
-.item:last-child { border-radius:0 0 14px 14px }
-.item:hover,.item:focus-visible { background:#edf5ff }
-.item strong { font-size:1.32rem; letter-spacing:-.025em; color:var(--navy); line-height:1.3; grid-column:1; grid-row:1 }
-.tag { justify-self:start; background:var(--panel); color:var(--blue); border-radius:6px; padding:4px 9px; font-size:.84rem; font-weight:650 }
-.item span:last-child { font-size:.955rem; line-height:1.55; color:var(--muted); overflow-wrap:anywhere; word-break:normal; text-wrap:pretty }
-.item::after { content:'→'; font-size:1.3rem; line-height:1; color:var(--blue) }
-@media (max-width:960px) {
-  .item { grid-template-columns:auto minmax(0,1fr) 20px; gap:9px 14px; padding:19px 21px }
-  .item span:last-child { grid-column:1 / 4; grid-row:2 }
-  .item::after { grid-area:1/3 }
+.archive { display:grid; grid-template-columns:226px minmax(0,1fr); gap:clamp(24px,3vw,44px); align-items:start }
+.fields { margin:0; padding:0; border:0; min-width:0; position:sticky; top:24px; display:grid; gap:8px }
+legend { color:var(--navy); font-size:1.1rem; font-weight:750; margin-bottom:14px; padding:0 }
+.fields label { position:relative; min-height:46px; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:10px 14px; background:white; border:1px solid var(--line); border-radius:9px; color:var(--ink); font-size:.94rem; font-weight:600 }
+.fields input { position:absolute; inset:0; margin:0; width:100%; height:100%; opacity:0; cursor:pointer }
+.fields label:hover { border-color:var(--sea) }
+.fields label:has(:focus-visible) { outline:3px solid #095cbc; outline-offset:2px }
+.fields label:has(:checked) { color:white; background:var(--sea); border-color:var(--sea); font-weight:750; text-decoration:underline; text-underline-offset:4px }
+.fields label span { flex:none; font-variant-numeric:tabular-nums; font-size:.875rem }
+#forensics-list,#edge-list { display:none }
+@supports selector(:has(:checked)) {
+  .archive:has(#forensics:checked, #edge:checked) #password-list { display:none }
+  .archive:has(#forensics:checked) #forensics-list,
+  .archive:has(#edge:checked) #edge-list { display:block }
 }
-@media (max-width:510px) {
-  .item { padding:18px; grid-template-columns:minmax(0,1fr) 20px; gap:9px }
-  .item .tag { grid-area:2/1/3/3 }
-  .item span:last-child { grid-area:3/1/4/3 }
+@supports not selector(:has(:checked)) {
+  .archive { grid-template-columns:minmax(0,1fr) }
+  .fields { display:none }
+}
+.results h2 { font-size:1.5rem; margin-bottom:14px }
+.grid { display:grid; gap:14px }
+.item { display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px 16px; padding:20px 24px; background:white; border:1px solid var(--line); border-radius:13px; text-decoration:none }
+.item:is(:hover,:focus-visible) { border-color:#729bca; box-shadow:0 4px 14px #172f550c }
+.item:is(:hover,:focus-visible) strong { color:var(--blue); text-decoration:underline }
+.item strong { font-size:1.38rem; letter-spacing:-.025em; color:var(--navy); line-height:1.32 }
+.item .byline { display:flex; align-items:center; flex-wrap:wrap; gap:5px 13px; color:var(--muted); font-size:.89rem; font-weight:550 }
+.tag { background:var(--panel); color:var(--blue); border-radius:6px; padding:2px 9px; font-size:.85rem; font-weight:650 }
+.original { font-size:1rem; line-height:1.55; color:var(--ink); word-break:normal; text-wrap:pretty }
+.item::after { content:'→'; font-size:1.35rem; line-height:1; color:var(--sea); grid-area:1/2/4/3 }
+.empty { color:var(--muted); background:white; padding:26px 20px; border:1px solid var(--line); border-radius:13px }
+@media (max-width:820px) {
+  .archive { grid-template-columns:minmax(0,1fr) }
+  .fields { position:static; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  legend { font-size:.95rem; margin-bottom:9px }
+  .fields label { padding:8px 10px; font-size:.875rem }
+}
+@media (max-width:600px) {
+  .fields { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .fields label:last-child { grid-column:1/-1 }
+
+  .fields label span { font-size:.8125rem }
+  .results h2 { font-size:1.28rem; margin-bottom:12px }
+  .grid { gap:12px }
+  .item { padding:16px; gap:9px 8px }
   .item::after { grid-area:1/2 }
+  .item .byline,.original { grid-column:1/-1 }
+  .item .byline { gap:6px 10px; font-size:.85rem }
+  .item strong { font-size:1.22rem }
+  .original { font-size:.94rem }
 }
-</style></head><body><header><div class="wrap"><a class="brand" href="../main.html" aria-label="TJ Webpage 홈"><img class="brand-mark" src="../assets/tj-mark.svg" width="42" height="42" alt=""><span>TJ Webpage</span></a><a class="home" href="../main.html">← 메인으로</a></div></header><section class="hero"><div class="wrap"><div class="eyebrow">01 / RESEARCH</div><h1>논문 요약</h1></div></section><main class="wrap"><h2>기초연구실(비밀번호 추측 연구)</h2><div class="grid">
-<a class="item" href="pcfg.html"><span class="tag">확률 문법</span><strong>PCFG</strong><span>Password Cracking Using Probabilistic Context-Free Grammars</span></a>
-<a class="item" href="markov.html"><span class="tag">문자 전이</span><strong>Markov</strong><span>Fast Dictionary Attacks on Passwords Using Time-Space Tradeoff</span></a>
-<a class="item" href="omen.html"><span class="tag">확률순 열거</span><strong>OMEN</strong><span>OMEN: Faster Password Guessing Using an Ordered Markov Enumerator</span></a>
-<a class="item" href="fla.html"><span class="tag">LSTM 확률 모델</span><strong>FLA</strong><span>Fast, Lean, and Accurate: Modeling Password Guessability Using Neural Networks</span></a>
-<a class="item" href="passgan.html"><span class="tag">GAN 생성</span><strong>PassGAN</strong><span>PassGAN: A Deep Learning Approach for Password Guessing</span></a>
-<a class="item" href="passgpt.html"><span class="tag">자기회귀 Transformer</span><strong>PassGPT</strong><span>PassGPT: Password Modeling and (Guided) Generation with Large Language Models</span></a>
-<a class="item" href="pagpassgpt.html"><span class="tag">패턴 조건부 Transformer</span><strong>PagPassGPT</strong><span>PagPassGPT: Pattern Guided Password Guessing via Generative Pretrained Transformer</span></a>
-</div></main><footer><div class="wrap"><strong>TJ Webpage</strong><span>개인용 시작 페이지</span></div></footer></body></html>
+@media (forced-colors:active) {
+  .fields label:has(:checked) { outline:2px solid Highlight; outline-offset:1px }
+}
+</style></head><body><header><div class="wrap"><a class="brand" href="../main.html" aria-label="TJ Webpage 홈"><img class="brand-mark" src="../assets/tj-mark.svg" width="42" height="42" alt=""><span>TJ Webpage</span></a><a class="home" href="../main.html">← 메인으로</a></div></header>
+<section class="hero"><div class="wrap"><h1>논문 요약</h1></div></section>
+<main class="wrap archive">
+  <fieldset class="fields">
+    <legend>연구 분야</legend>
+    <label><input type="radio" id="passwords" name="field" checked aria-controls="password-list">패스워드 연구 <span>7편</span></label>
+    <label><input type="radio" id="forensics" name="field" aria-controls="forensics-list">AI 포렌식 <span>0편</span></label>
+    <label><input type="radio" id="edge" name="field" aria-controls="edge-list">온디바이스 / 이상탐지 <span>0편</span></label>
+  </fieldset>
+  <div class="results" aria-live="polite">
+    <section id="password-list" aria-labelledby="password-title">
+      <h2 id="password-title">패스워드 연구</h2>
+      <div class="grid">
+        <a class="item" href="pcfg.html">
+          <strong>PCFG</strong>
+          <span class="byline"><span><time datetime="2009">2009</time> · IEEE S&amp;P</span><span class="tag">확률 문법</span></span>
+          <span class="original" lang="en">Password Cracking Using Probabilistic Context-Free Grammars</span>
+        </a>
+        <a class="item" href="markov.html">
+          <strong>Markov</strong>
+          <span class="byline"><span><time datetime="2005">2005</time> · ACM CCS</span><span class="tag">문자 전이</span></span>
+          <span class="original" lang="en">Fast Dictionary Attacks on Passwords Using Time-Space Tradeoff</span>
+        </a>
+        <a class="item" href="omen.html">
+          <strong>OMEN</strong>
+          <span class="byline"><span><time datetime="2015">2015</time> · ESSoS</span><span class="tag">확률순 열거</span></span>
+          <span class="original" lang="en">OMEN: Faster Password Guessing Using an Ordered Markov Enumerator</span>
+        </a>
+        <a class="item" href="fla.html">
+          <strong>FLA</strong>
+          <span class="byline"><span><time datetime="2016">2016</time> · USENIX Security</span><span class="tag">LSTM 확률 모델</span></span>
+          <span class="original" lang="en">Fast, Lean, and Accurate: Modeling Password Guessability Using Neural Networks</span>
+        </a>
+        <a class="item" href="passgan.html">
+          <strong>PassGAN</strong>
+          <span class="byline"><span><time datetime="2017">2017</time> · arXiv</span><span class="tag">GAN 생성</span></span>
+          <span class="original" lang="en">PassGAN: A Deep Learning Approach for Password Guessing</span>
+        </a>
+        <a class="item" href="passgpt.html">
+          <strong>PassGPT</strong>
+          <span class="byline"><span><time datetime="2023">2023</time> · ESORICS</span><span class="tag">자기회귀 Transformer</span></span>
+          <span class="original" lang="en">PassGPT: Password Modeling and (Guided) Generation with Large Language Models</span>
+        </a>
+        <a class="item" href="pagpassgpt.html">
+          <strong>PagPassGPT</strong>
+          <span class="byline"><span><time datetime="2024">2024</time> · IEEE/IFIP DSN</span><span class="tag">패턴 조건부 Transformer</span></span>
+          <span class="original" lang="en">PagPassGPT: Pattern Guided Password Guessing via Generative Pretrained Transformer</span>
+        </a>
+      </div>
+    </section>
+    <section id="forensics-list" aria-labelledby="forensics-title">
+      <h2 id="forensics-title">AI 포렌식</h2>
+      <p class="empty">아직 등록된 논문이 없습니다.</p>
+    </section>
+    <section id="edge-list" aria-labelledby="edge-title">
+      <h2 id="edge-title">온디바이스 / 이상탐지</h2>
+      <p class="empty">아직 등록된 논문이 없습니다.</p>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap"><strong>TJ Webpage</strong><span>개인용 시작 페이지</span></div></footer></body></html>

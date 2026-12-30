@@ -4,7 +4,7 @@
 <link rel="icon" type="image/svg+xml" href="../assets/tj-mark.svg">
 <style>
 :root {
-  color-scheme:light; --navy:#172f55; --ice:#f2f6fc; --ink:#20344e; --muted:#465b77;
+  color-scheme:light; --navy:#172f55; --sea:#245b91; --ice:#f2f6fc; --ink:#20344e; --muted:#465b77;
   --blue:#174f9c; --line:#cfdded; --panel:#e4efff; --gutter:clamp(18px,4.6vw,56px);
 }
 * { box-sizing:border-box }
@@ -18,22 +18,25 @@ a { color:var(--blue); text-underline-offset:.22em }
 a:hover { color:#113c78 }
 :focus-visible { outline:3px solid #095cbc; outline-offset:3px }
 [id] { scroll-margin-top:20px }
-header { border-bottom:1px solid #365176; background:var(--navy) }
-header :focus-visible { outline-color:#a8d5ff }
+header { border-bottom:1px solid #ffffff40; background:var(--sea) }
+header :focus-visible { outline-color:white }
 header .wrap,footer .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
 header .wrap { min-height:74px; padding-block:8px }
 header a,.action,.back,.top-link { display:inline-flex; gap:10px; align-items:center; min-height:44px; text-decoration:none; font-weight:700; font-size:.9375rem }
 .brand { color:white; font-size:1.18rem; font-weight:800; letter-spacing:-.04em }
 .brand:hover { color:var(--panel) }
-.brand-mark { width:36px; height:36px }
+.brand-mark { width:36px; height:36px; border-radius:25%; box-shadow:0 0 0 1px #ffffff75 }
 .home,.top-link,.back { border:1px solid #b7cce8; border-radius:9px; padding:6px 15px; background:white }
 .home:hover,.top-link:hover,.back:hover { background:var(--ice); border-color:var(--blue) }
-.hero { padding-block:clamp(28px,4vw,48px); background:var(--navy) }
+.hero { padding-block:clamp(20px,3.2vw,36px); background:var(--sea) }
 .hero h1 { color:white }
-.hero .eyebrow { color:#b4d4ff }
-.hero p { color:#e2edfc; margin-top:14px; max-width:48rem; line-height:1.75 }
+.hero .eyebrow { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; color:#e2edfc; letter-spacing:0; font-size:.9rem; font-weight:550 }
+.hero .eyebrow span { border-left:1px solid #ffffff70; padding-left:12px; line-height:1.25 }
+.paper-title { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px }
+.paper-title span { color:white; background:#ffffff15; border:1px solid #ffffff66; padding:3px 9px; border-radius:6px; font-size:.875rem; font-weight:600 }
+.hero p { color:white; margin-top:10px; max-width:52rem; line-height:1.55; word-break:normal; text-wrap:pretty }
 .eyebrow { color:var(--blue); font-size:.8125rem; font-weight:750; letter-spacing:.07em; margin-bottom:10px }
-.action { background:var(--navy); color:white; border-radius:9px; padding:10px 18px; gap:20px; justify-content:space-between }
+.action { background:var(--sea); color:white; border-radius:9px; padding:10px 18px; gap:20px; justify-content:space-between }
 .action:hover { background:var(--blue); color:white }
 main.wrap,.work { padding-block:clamp(26px,4vw,46px) clamp(44px,7vw,80px) }
 footer .wrap { border-top:1px solid var(--line); padding-block:24px 32px; color:var(--muted); font-size:.85rem }
@@ -44,6 +47,8 @@ footer strong { color:var(--navy) }
   .brand-mark { width:31px; height:31px }
   .home { font-size:.875rem; padding-inline:10px }
   .hero p { font-size:.96rem }
+  .hero .eyebrow { gap:4px 8px; font-size:.85rem }
+  .hero .eyebrow span { padding-left:8px }
   footer .wrap { gap:8px; font-size:.8125rem }
 }
 
@@ -88,7 +93,7 @@ summary:hover .toc-action { text-decoration:underline; text-underline-offset:.22
 .nav,.pager { display:flex; align-items:center; flex-wrap:wrap; gap:5px 14px; margin-bottom:30px; padding-bottom:12px; border-bottom:1px solid var(--line) }
 .nav a { display:inline-flex; min-height:44px; min-width:44px; justify-content:center; align-items:center; font-size:.94rem; font-weight:650; padding:6px; color:var(--muted); text-decoration:none }
 .nav a:hover { text-decoration:underline }
-.nav [aria-current] { background:var(--navy); color:white; padding-inline:14px; border-radius:8px }
+.nav [aria-current] { background:var(--sea); color:white; padding-inline:14px; border-radius:8px }
 .meta dl { display:grid; grid-template-columns:6.2rem minmax(0,1fr); gap:11px 18px; font-size:.96rem; line-height:1.65 }
 dt { color:var(--muted); font-weight:650 }
 dd:first-of-type { font-size:1.1rem; font-weight:700; color:var(--navy) }
@@ -137,7 +142,8 @@ tr:nth-child(even) { background:var(--ice) }
   .paper-switch:not([hidden]) + .nav [aria-current] { display:none }
   .paper-switch:not([hidden]) + .nav a { color:var(--blue); background:var(--ice); border-radius:8px }
 }
-</style></head><body class="paper-page"><header><div class="wrap"><a class="brand" href="../main.html" aria-label="TJ Webpage 홈"><img class="brand-mark" src="../assets/tj-mark.svg" width="42" height="42" alt=""><span>TJ Webpage</span></a><a class="home" href="index.html">← 논문 목록</a></div></header><section class="hero"><div class="wrap"><div class="eyebrow">01 / RESEARCH · 패턴 조건부 Transformer</div><h1>PagPassGPT</h1><p class="lead">PagPassGPT: Pattern Guided Password Guessing via Generative Pretrained Transformer</p></div></section>
+</style></head><body class="paper-page"><header><div class="wrap"><a class="brand" href="../main.html" aria-label="TJ Webpage 홈"><img class="brand-mark" src="../assets/tj-mark.svg" width="42" height="42" alt=""><span>TJ Webpage</span></a><a class="home" href="index.html">← 논문 목록</a></div></header><section class="hero"><div class="wrap"><div class="eyebrow">패스워드 연구 <span><time datetime="2024">2024</time> · IEEE/IFIP DSN</span></div>
+<div class="paper-title"><h1>PagPassGPT</h1><span>패턴 조건부 Transformer</span></div><p class="lead">PagPassGPT: Pattern Guided Password Guessing via Generative Pretrained Transformer</p></div></section>
 <main class="wrap">
 <button class="paper-switch" type="button" aria-controls="paper-links" aria-expanded="false" hidden>PagPassGPT <span>다른 논문 보기</span></button>
 <nav id="paper-links" aria-label="모델 페이지 이동" class="nav"><a href="pcfg.html">PCFG</a><a href="markov.html">Markov</a><a href="omen.html">OMEN</a><a href="fla.html">FLA</a><a href="passgan.html">PassGAN</a><a href="passgpt.html">PassGPT</a><a aria-current="page" href="pagpassgpt.html">PagPassGPT</a></nav>
