@@ -226,17 +226,17 @@ tr:nth-child(even) { background:var(--ice) }
 <section id="part-7"><h2 data-number="07">주요 결과</h2>
 <div class="section"><p class="scroll-hint">표를 좌우로 밀어 확인하세요.</p>
 <div class="table-wrap" role="region" aria-label="WinCLIP 주요 결과 비교" tabindex="0">
-<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">주요 결과</th><th scope="col">원문 근거</th></tr></thead>
+<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">저자 보고값</th><th scope="col">원문 근거</th></tr></thead>
 <tbody>
 <tr><td>MVTec-AD · 제로샷 WinCLIP</td><td>이미지 AUROC 91.8%, 픽셀 AUROC 85.1%</td><td>표 1, 4 · PDF pp. 7–8</td></tr>
 <tr><td>MVTec-AD · 양품 1장 WinCLIP+</td><td>이미지 AUROC 93.1%, 픽셀 AUROC 95.2%</td><td>표 1, 4 · PDF pp. 7–8</td></tr>
 <tr><td>VisA · 제로샷 WinCLIP</td><td>이미지 AUROC 78.1%, 픽셀 AUROC 79.6%</td><td>표 1, 4 · PDF pp. 7–8</td></tr>
 <tr><td>VisA · 양품 1장 WinCLIP+</td><td>이미지 AUROC 83.8%, 픽셀 AUROC 96.4%</td><td>표 1, 4 · PDF pp. 7–8</td></tr>
 </tbody></table></div>
-<p>VisA에서 두 방식의 격차는 이미지 5.7%p, 픽셀 16.8%p였다. 양품을 참고한 이점은 불량 판정보다 위치 찾기에서 더 컸다.</p></div>
+<p><strong>보고값으로 재계산</strong> · VisA에서 양품 한 장을 참고한 WinCLIP+의 AUROC는 제로샷 WinCLIP보다 이미지 기준 5.7%p, 픽셀 기준 16.8%p 높았다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-8"><h2 data-number="08">비판적 평가</h2>
-<div class="section"><p>상태 표현을 늘린 효과를 따로 보인 점이 강점이다. MVTec-AD의 이미지 AUROC가 74.0%에서 89.8%로 올랐다. 다만 VisA에서 양품 한 장을 쓸 때 이미지 AUROC의 표준편차는 4.0%p로, 반복 간 변동도 고려해야 한다.</p></div>
+<div class="section"><p>상태 표현을 늘린 효과를 따로 보인 점이 강점이다. 저자가 보고한 MVTec-AD의 이미지 AUROC는 74.0%에서 89.8%로 올랐다(표 3). 다만 VisA에서 양품 한 장을 쓸 때 이미지 AUROC의 표준편차는 4.0%p로, 반복 간 변동도 고려해야 한다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-9"><h2 data-number="09">향후 연구 방향</h2>
 <div class="section"><p><strong>검증 제안</strong> · 조명과 각도가 다른 양품 사진을 한 장씩 바꿔 가며 부품 누락과 표면 흠집을 각각 얼마나 놓치는지 비교할 필요가 있다.</p></div>

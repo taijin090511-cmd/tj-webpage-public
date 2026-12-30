@@ -206,7 +206,7 @@ tr:nth-child(even) { background:var(--ice) }
   <dt>원문</dt><dd><span class="cite"><a href="https://arxiv.org/pdf/2607.01949v1" target="_blank" rel="noopener noreferrer">PDF · v1 ↗</a> <a href="https://doi.org/10.1109/COINS69995.2026.11715591" target="_blank" rel="noopener noreferrer">출판사 DOI ↗</a></span></dd>
 </dl></div>
 <section id="part-1"><h2 data-number="01">TL;DR</h2>
-<div class="section"><p>LiZAD는 검사 품목을 학습에서 제외하는 제로샷 방식으로 결함을 찾는다. 서버에서 비교 모델 6종의 평균 지연 시간은 LiZAD의 3.02배였지만, 생산선 장치에서 LiZAD는 장당 평균 0.5초 이상 걸렸다. 정상 픽셀과 결함 픽셀을 구별하는 지표인 P-AUROC는 데이터셋별 최고치보다 평균 6.4%p 낮았다.</p></div>
+<div class="section"><p>LiZAD는 검사 품목을 학습에서 제외하는 제로샷 방식으로 결함을 찾는다. 저자들이 측정한 장당 추론 시간은 서버에서 96.19 ms였지만, 생산선의 두 장치에서는 모두 0.5초를 넘었다. 결함 위치를 얼마나 잘 구별하는지 나타내는 P-AUROC는 네 데이터셋 모두에서 최고치에 미치지 못했다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-2"><h2 data-number="02">연구 배경 및 필요성</h2>
 <div class="section"><p>품목이 바뀔 때마다 불량 사진을 모으기 어렵다. 현장에서 영상을 처리하는 엣지 장치는 메모리도 제한적이다.</p></div>
@@ -226,14 +226,17 @@ tr:nth-child(even) { background:var(--ice) }
 <section id="part-7"><h2 data-number="07">주요 결과</h2>
 <div class="section"><p class="scroll-hint">표를 좌우로 밀어 확인하세요.</p>
 <div class="table-wrap" role="region" aria-label="LiZAD 주요 결과 비교" tabindex="0">
-<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">주요 결과</th><th scope="col">원문 근거</th></tr></thead>
+<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">저자 보고값</th><th scope="col">원문 근거</th></tr></thead>
 <tbody>
-<tr><td>RTX 3090 서버, LiZAD 대 비교 6종 평균</td><td>추론 지연 96.19 대 290.39 ms, 메모리 1.01 대 2.625 GB</td><td>표 I, PDF p. 4 · 평균 재계산</td></tr>
+<tr><td>RTX 3090 서버, LiZAD</td><td>추론 지연 96.19 ms, 메모리 1.01 GB, 매개변수 97.44 M</td><td>표 I, PDF p. 4</td></tr>
+<tr><td>저자가 표시한 감소율</td><td>지연 69.9%, 메모리 61.5%, 매개변수 수 74.6%</td><td>표 I, PDF p. 4</td></tr>
 <tr><td>베로나대 ICE Lab 생산선, Jetson NX</td><td>장당 평균 추론 시간 754.6 ms, 소비 전력 14.8 W</td><td>§IV-B, PDF p. 5</td></tr>
 <tr><td>같은 생산선, Jetson AGX</td><td>장당 평균 추론 시간 554.4 ms, 소비 전력 28.5 W</td><td>§IV-B, PDF p. 5</td></tr>
-<tr><td>데이터셋 4종, LiZAD 대 각 데이터셋 최고치</td><td>평균 P-AUROC 88.05% 대 94.475%</td><td>표 II, PDF p. 5 · 단순평균</td></tr>
+<tr><td>LiZAD의 P-AUROC</td><td>BTAD 83.0%, MPDD 88.3%, MVTec AD 86.6%, VisA 94.3%</td><td>표 II, PDF p. 5</td></tr>
 </tbody></table></div>
-<p>AGX는 NX보다 장당 200.2 ms 빨랐지만 전력은 13.7 W 더 썼다. 최고 모델과의 P-AUROC 격차도 VisA에서는 1.3%p였지만 BTAD에서는 10.9%p였다.</p></div>
+<p><strong>표 I 재계산</strong> · LiZAD를 제외한 6종의 산술평균은 지연 290.39 ms, 메모리 2.625 GB, 매개변수 수 약 412.01 M이다. 이 평균을 기준으로 계산한 감소율은 지연 <strong>66.9%</strong>, 메모리 <strong>61.5%</strong>, 매개변수 수 <strong>76.4%</strong>다. 저자 보고값과 일치하는 항목은 메모리뿐이다.</p>
+<p><strong>표 II 재계산</strong> · 네 데이터셋의 평균 P-AUROC는 LiZAD가 88.05%, 각 데이터셋에서 가장 높은 점수를 하나씩 뽑아 평균한 값이 94.475%다. 격차는 평균 약 6.4%p로, VisA에서는 1.3%p, BTAD에서는 10.9%p였다.</p>
+<p><strong>현장 측정값 비교</strong> · 저자 보고값을 빼 보면 AGX는 NX보다 장당 200.2 ms 빨랐지만 소비 전력은 13.7 W 높았다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-8"><h2 data-number="08">비판적 평가</h2>
 <div class="section"><p>서버와 현장 측정을 구분한 점은 유용하다. 다만 ICE Lab과 MMS의 검출 사례만으로는 현장에서 불량품을 얼마나 놓치는지 알 수 없다.</p></div>
@@ -248,7 +251,7 @@ tr:nth-child(even) { background:var(--ice) }
 <div class="section"><dl class="glossary"><dt>제로샷</dt><dd>다른 품목으로만 학습해 새 품목을 검사한다.</dd><dt>P-AUROC</dt><dd>임의의 결함 픽셀에 정상 픽셀보다 높은 점수를 줄 확률이다. 제품별 정답률과 다르다.</dd><dt>추론 지연</dt><dd>모델이 입력을 받아 결과를 내기까지의 시간이다.</dd></dl></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-12"><h2 data-number="12">출처 확인 메모</h2>
-<div class="section"><p>arXiv:2607.01949v1의 PDF에서 §III(pp. 2–4), §IV 표 I·II와 현장 측정치(pp. 4–5)를 대조했다. 표 I에서 LiZAD를 제외한 6종의 산술평균을 기준으로 다시 계산한 감소율(1 − LiZAD 값 / 평균)은 지연·매개변수 수에서 각각 66.9%·76.4%로 표기값 69.9%·74.6%와 다르다. 코드 설정과 측정 원자료는 확인하지 않았다.</p><span class="cite"><a href="https://arxiv.org/pdf/2607.01949v1" target="_blank" rel="noopener noreferrer">PDF · v1 ↗</a> <a href="https://doi.org/10.1109/COINS69995.2026.11715591" target="_blank" rel="noopener noreferrer">출판사 DOI ↗</a></span></div>
+<div class="section"><p>arXiv:2607.01949v1의 PDF에서 §III(pp. 2–4), §IV 표 I·II와 현장 측정치(pp. 4–5)를 대조했다. 표 I의 설명은 전체 모델 평균을 언급한다. 이 요약에서는 비교 모델 6종을 기준으로 (1 − LiZAD 값 ÷ 6종 평균) × 100을 계산했다. 원문의 반올림된 수치를 사용한 별도 계산으로, 저자 보고값을 정정한 것이 아니다. 차이가 난 원인은 확인하지 못했고 실험을 재현하지 않았다.</p><span class="cite"><a href="https://arxiv.org/pdf/2607.01949v1" target="_blank" rel="noopener noreferrer">PDF · v1 ↗</a> <a href="https://doi.org/10.1109/COINS69995.2026.11715591" target="_blank" rel="noopener noreferrer">출판사 DOI ↗</a></span></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 </div></div>
 <nav class="pager" aria-label="앞뒤 논문">

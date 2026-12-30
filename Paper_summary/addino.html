@@ -226,13 +226,13 @@ tr:nth-child(even) { background:var(--ice) }
 <section id="part-7"><h2 data-number="07">주요 결과</h2>
 <div class="section"><p class="scroll-hint">표를 좌우로 밀어 확인하세요.</p>
 <div class="table-wrap" role="region" aria-label="AD-DINOv3 주요 결과 비교" tabindex="0">
-<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">주요 결과</th><th scope="col">원문 근거</th></tr></thead>
+<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">저자 보고값</th><th scope="col">원문 근거</th></tr></thead>
 <tbody>
 <tr><td>MVTec AD, CMCL만 사용 → AACM 추가</td><td>픽셀 AUROC 90.98% → 91.60%, 최대 F1 47.00% → 50.13%</td><td>표 2, PDF p. 8</td></tr>
 <tr><td>산업 4종 평균, AnomalyCLIP → AD-DINOv3</td><td>픽셀 AUROC 모두 94.2%, 최대 F1 37.5% → 44.6%</td><td>표 1, PDF p. 6</td></tr>
 <tr><td>의료 TN3K, AnomalyCLIP → AD-DINOv3</td><td>픽셀 AUROC 81.5% → 77.8%, 최대 F1 47.9% → 41.1%</td><td>표 1, PDF p. 6</td></tr>
 </tbody></table></div>
-<p>MVTec AD에서 AACM을 더한 효과는 AUROC 0.62%p, 최대 F1 3.13%p다. 산업 평균에서는 AnomalyCLIP과 AUROC가 동률이고 최대 F1이 7.1%p 높다.</p></div>
+<p><strong>보고값으로 재계산</strong> · 표 2의 괄호 값은 첫 행 대비 변화다. 둘째 행과 셋째 행을 비교하면 MVTec AD에서 AACM을 추가한 조건의 AUROC는 0.62%p, 최대 F1은 3.13%p 높다. 표 1의 산업 평균에서 AD-DINOv3는 AnomalyCLIP과 AUROC가 같고 최대 F1은 7.1%p 높다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-8"><h2 data-number="08">비판적 평가</h2>
 <div class="section"><p>보정 효과를 따로 측정한 점이 강점이다. 다만 TN3K에서는 두 지표 모두 뒤졌고 최대 F1은 판정 기준을 고정한 현장 성능과 다를 수 있다.</p></div>

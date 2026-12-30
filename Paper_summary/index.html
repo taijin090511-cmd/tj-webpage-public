@@ -46,6 +46,15 @@ footer strong { color:var(--navy) }
 .fields a:hover { border-color:var(--sea); text-decoration:underline }
 .fields a[aria-current] { color:white; background:var(--sea); border-color:var(--sea); font-weight:750; text-decoration:underline; text-underline-offset:4px }
 .fields a span { flex:none; font-variant-numeric:tabular-nums; font-size:.875rem }
+.lookup:not([hidden]) { display:flex; gap:10px; margin-bottom:18px }
+.lookup input,.lookup button { min-height:46px; border:1px solid var(--sea); border-radius:9px; font:inherit }
+.lookup input { min-width:0; flex:1; padding:8px 14px; color:var(--ink); background:white }
+.lookup input::placeholder { color:var(--muted); opacity:1 }
+.lookup input::-webkit-search-cancel-button { display:none }
+.lookup button { padding:6px 13px; color:white; background:var(--sea); font-size:.94rem; font-weight:650; cursor:pointer }
+.lookup button:hover { background:var(--navy) }
+.summary:not(:empty) { margin-bottom:16px; color:var(--blue); font-weight:650 }
+.item[hidden] { display:none }
 .results > section { scroll-margin-top:20px; padding-bottom:24px }
 .results:has(> section[hidden]) > section { scroll-margin-top:100vh }
 .count { vertical-align:middle; font-size:1rem; color:#fff; font-weight:600; margin-left:12px; letter-spacing:0 }
@@ -94,7 +103,13 @@ footer strong { color:var(--navy) }
       <a href="#forensics">포렌식 <span>2편</span></a>
       <a href="#edge">온디바이스 / 이상탐지 <span>7편</span></a>
   </nav>
-  <div class="results" aria-live="polite">
+  <div class="results">
+    <div class="lookup" role="search" aria-label="전체 논문" hidden>
+      <input type="search" aria-label="전체 분야에서 논문 제목, 모델명, 핵심 주제 검색"
+             placeholder="전체 검색 · 제목, 모델명, 주제" autocomplete="off" spellcheck="false">
+      <button type="button" aria-label="검색어 지우기" hidden>지우기</button>
+    </div>
+    <p class="summary" role="status" aria-atomic="true"></p>
     <section id="passwords" aria-labelledby="passwords-title">
       <h2 id="passwords-title">패스워드 연구 · 7편</h2>
       <div class="grid">
@@ -145,7 +160,7 @@ footer strong { color:var(--navy) }
         </a>
         <a class="item" href="langurtrace.html">
           <strong>LangurTrace</strong>
-          <span class="byline"><span><time datetime="2025">2025</time> · DFRWS APAC</span><span class="tag">AI 포렌식 · 추가 관련 연구</span><span class="note">초록만 확인</span></span>
+          <span class="byline"><span><time datetime="2025">2025</time> · DFRWS APAC</span><span class="tag">AI 포렌식 · 추가 관련 연구</span><span class="note">본문 일부 확인</span></span>
           <span class="original"><span class="question">로컬 AI의 대화 기록과 모델 설정 이력은 어느 앱의 동작을 설명할까?</span><span lang="en">LangurTrace: Forensic analysis of local LLM applications</span></span>
         </a>
       </div>
@@ -196,18 +211,71 @@ footer strong { color:var(--navy) }
 <script>
 (() => {
   const links = [...document.querySelectorAll('.fields a')];
-  const panels = document.querySelectorAll('.results > section');
-  function showField() {
-    const selected = links.find(a => a.hash === location.hash) || links[0];
-    for (const a of links) {
-      if (a === selected) a.setAttribute('aria-current', 'location');
-      else a.removeAttribute('aria-current');
+  const lookup = document.querySelector('.lookup');
+  const input = lookup.querySelector('input');
+  const clear = lookup.querySelector('button');
+  const summary = document.querySelector('.summary');
+  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[‐‑–—]/g, '-');
+  const fields = links.map(link => {
+    const panel = document.getElementById(link.hash.slice(1));
+    const title = panel.querySelector('h2');
+    const name = title.textContent.split(' · ')[0];
+    const papers = [...panel.querySelectorAll('.item')].map(item => ({
+      item, text: normalize(name + ' ' + item.textContent)
+    }));
+    return {link, panel, title, name, papers};
+  });
+
+  function render() {
+    const query = normalize(input.value).trim();
+    const terms = query.split(/\s+/);
+    const selected = links.find(link => link.hash === location.hash) || links[0];
+    let total = 0;
+    for (const {link, panel, title, name, papers} of fields) {
+      let count = 0;
+      for (const {item, text} of papers) {
+        item.hidden = !terms.every(term => text.includes(term));
+        if (!item.hidden) count++;
+      }
+      total += count;
+      title.textContent = `${name} · ${count}편`;
+      panel.hidden = query ? count === 0 : link !== selected;
+      if (!query && link === selected) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     }
-    for (const panel of panels) panel.hidden = '#' + panel.id !== selected.hash;
+    clear.hidden = !input.value;
+    summary.textContent = query ? `전체 분야 검색 결과 · ${total}편` +
+      (total ? '' : ' — 다른 검색어를 입력해 보세요.') : '';
   }
-  showField();
-  window.addEventListener('hashchange', showField);
-  window.addEventListener('pageshow', showField);
+
+  // Keep a search with its history entry, not in the URL or a shared store.
+  function update() {
+    render();
+    history.replaceState({paperQuery: input.value}, '');
+  }
+  function restore() {
+    input.value = history.state?.paperQuery || '';
+    render();
+  }
+  input.addEventListener('input', update);
+  clear.addEventListener('click', () => {
+    input.value = '';
+    update();
+    input.focus();
+  });
+  for (const link of links) {
+    link.addEventListener('click', event => {
+      // Re-selecting the same fragment does not fire hashchange.
+      if (link.hash === location.hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        input.value = '';
+        update();
+      }
+    });
+  }
+  window.addEventListener('hashchange', restore);
+  window.addEventListener('pageshow', restore);
+  restore();
+  lookup.hidden = false;
 })();
 </script>
 </body></html>

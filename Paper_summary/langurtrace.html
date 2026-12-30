@@ -197,51 +197,51 @@ tr:nth-child(even) { background:var(--ice) }
   <dt>저자</dt><dd>Sungjo Jeong, Sangjin Lee, Jungheum Park</dd>
   <dt>발표/출판</dt><dd>2025 · DFRWS APAC · Forensic Science International: Digital Investigation 54, 301987</dd>
   <dt>식별자</dt><dd>DOI 10.1016/j.fsidi.2025.301987</dd>
-  <dt>확인 범위</dt><dd>공개 초록만 확인 · 본문과 실험 표 미확인 · 추가 관련 연구</dd>
-  <dt>원문</dt><dd><span class="cite"><a href="https://doi.org/10.1016/j.fsidi.2025.301987" target="_blank" rel="noopener noreferrer">출판사 DOI ↗</a> <a href="https://openalex.org/W4415902700" target="_blank" rel="noopener noreferrer">공개 초록 ↗</a></span></dd>
+  <dt>확인 범위</dt><dd>공개 초록·본문 §1.1/§6–7 일부 확인(정량표 미확인) · 추가 관련 연구</dd>
+  <dt>원문</dt><dd><span class="cite"><a href="https://doi.org/10.1016/j.fsidi.2025.301987" target="_blank" rel="noopener noreferrer">출판사 DOI ↗</a> <a href="https://www.sciencedirect.com/science/article/pii/S2666281725001271" target="_blank" rel="noopener noreferrer">공개 HTML ↗</a> <a href="https://openalex.org/W4415902700" target="_blank" rel="noopener noreferrer">공개 초록 ↗</a></span></dd>
 </dl></div>
 <section id="part-1"><h2 data-number="01">TL;DR</h2>
-<div class="section"><p>컴퓨터에서 언어 모델을 실행하는 프로그램과 사용자가 대화하는 프로그램은 서로 다를 수 있다. 저자들은 앱을 실행 엔진, 사용자 인터페이스, 통합 플랫폼으로 구분하고 대화와 파일, 설정 이력을 조사했다. 아래 내용은 공개 초록에서 확인되는 분류와 관찰에 한정한다.</p></div>
+<div class="section"><p>컴퓨터에서 언어 모델을 실행하는 프로그램과 사용자가 대화하는 프로그램은 서로 다를 수 있다. 저자들은 앱을 실행 엔진, 사용자 인터페이스, 통합 플랫폼으로 구분하고 대화와 파일, 설정 이력을 조사했다. 실험 범위는 Windows 11 Pro의 개인 사용자 환경에서 디스크에 남은 기록을 재구성하는 데 한정됐다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-2"><h2 data-number="02">연구 배경 및 필요성</h2>
 <div class="section"><p>사용자가 보는 대화창만으로는 언어 모델을 실제로 실행한 구성 요소까지 알기 어렵다. 각 기록이 어떤 동작을 설명할 수 있는지 이해하려면 프로그램이 맡은 역할을 먼저 구분해야 한다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-3"><h2 data-number="03">관련 연구와 차이점</h2>
-<div class="section"><p>제품별 흔적을 나열하는 대신 여러 앱에 공통으로 적용할 수 있는 역할을 분류 기준으로 삼았다. 초록만으로는 기존 도구와의 성능 차이를 판단할 수 없다.</p></div>
+<div class="section"><p>제품별 흔적을 나열하는 대신 여러 앱에 공통으로 적용할 수 있는 역할을 분류 기준으로 삼았다. 이 분류를 쓰면 처음 접하는 앱에서도 어떤 종류의 기록을 살펴볼지 예상할 수 있다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-4"><h2 data-number="04">핵심 기여</h2>
-<div class="section"><p>저자들은 앱의 역할과 사용 기록을 함께 살펴보는 틀을 제시하고, 관련 기록의 수집과 분석을 자동화하는 도구 LangurTrace를 공개했다고 밝혔다.</p></div>
+<div class="section"><p>저자들은 대표 앱의 기록을 유형별로 분류하고, 기록 수집과 파싱을 자동화하는 오픈 소스 도구 LangurTrace를 공개했다. 파싱은 앱이 저장한 데이터를 대화 내용이나 설정 같은 항목으로 나누어 읽는 과정이다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-5"><h2 data-number="05">제안 방법론</h2>
 <div class="section"><ol class="steps"><li>백엔드 런타임은 모델을 실행하는 쪽이다. 대화 화면이 있는 프로그램과 구별한다.</li><li>클라이언트 인터페이스는 사용자가 질문을 보내고 답을 보는 쪽이다. 한 앱이 두 역할을 겸할 수 있다.</li><li>통합 플랫폼은 여러 기능을 한 환경에서 제공한다. 이 세 분류를 바탕으로 저자들은 대표 앱에서 관찰한 기록을 유형별로 정리했다.</li></ol></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-6"><h2 data-number="06">실험 설정</h2>
-<div class="section"><p>초록은 대표 앱을 실험했다고 밝힌다. Windows 11 개인 사용 환경에서 디스크에 남은 기록을 어디까지 관찰했는지, 앱별 버전과 실험 횟수는 무엇인지는 본문 대조가 필요하다.</p></div>
+<div class="section"><p>저자들은 Windows 11 Pro 단일 운영체제에서 개인 사용자 환경을 중심으로 대표 앱을 조사했다. 복구 범위는 연구 당시의 도구로 디스크 기록을 재구성한 결과에 한정된다. 실행 중인 메모리(라이브 메모리)와 볼륨 섀도 복사본(VSC)에서의 복구는 평가하지 않았다(§6).</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-7"><h2 data-number="07">주요 결과</h2>
 <div class="section"><p class="scroll-hint">표를 좌우로 밀어 확인하세요.</p>
 <div class="table-wrap" role="region" aria-label="LangurTrace 주요 결과 비교" tabindex="0">
-<table class="evidence"><thead><tr><th scope="col">관찰 대상</th><th scope="col">초록에서 확인한 내용</th><th scope="col">원문 근거</th></tr></thead>
+<table class="evidence"><thead><tr><th scope="col">관찰 대상</th><th scope="col">저자가 분류한 기록</th><th scope="col">원문 근거</th></tr></thead>
 <tbody>
-<tr><td>상호작용 관련 기록</td><td>저자들은 대화 기록과 업로드한 파일, 생성 파일을 관찰 대상으로 보고했다.</td><td>공개 초록</td></tr>
-<tr><td>모델 관련 기록</td><td>모델 설정 이력을 대화 및 파일과 별도 유형으로 분류했다.</td><td>공개 초록</td></tr>
+<tr><td>상호작용 관련 기록</td><td>저자들은 대화 기록과 업로드한 파일, 생성 파일을 관찰 대상으로 보고했다.</td><td>공개 초록 · §1.1</td></tr>
+<tr><td>모델 관련 기록</td><td>모델 설정 이력을 대화 및 파일과 별도 유형으로 분류했다.</td><td>공개 초록 · §1.1</td></tr>
 </tbody></table></div>
-<p>예를 들어 모델을 설정했다는 기록과 실제로 특정 질문을 했다는 기록은 뒷받침하는 사실이 다르다. 표는 초록에서 확인한 유형을 묶은 것으로 모든 앱에서 모든 기록을 찾았다는 뜻은 아니다.</p></div>
+<p>예를 들어 모델을 설정했다는 기록과 실제로 특정 질문을 했다는 기록은 뒷받침하는 사실이 다르다. 위 표는 기록의 유형을 묶은 것이며, 모든 앱에서 모든 기록이 발견됐다는 뜻은 아니다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-8"><h2 data-number="08">비판적 평가</h2>
-<div class="section"><p>앱의 역할에 따라 관찰 대상을 정리할 수 있지만, 디스크에 남은 기록만으로 메모리에서만 이뤄진 동작이나 다른 장치의 활동까지 알 수는 없다. 파일의 존재만으로 작성자나 의도도 확정할 수 없다.</p></div>
+<div class="section"><p>같은 앱도 운영체제에 따라 파일 형식이나 저장 위치가 달라질 수 있다(§6). 디스크에서 기록을 찾지 못했더라도 해당 동작이 없었다고 단정할 수 없다. 파일의 존재만으로 작성자나 의도도 확정할 수 없다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-9"><h2 data-number="09">향후 연구 방향</h2>
-<div class="section"><p><strong>검증 제안</strong> · 같은 실행 엔진에 연결한 클라이언트만 바꾸어 대화 이력의 차이를 비교하면 어느 역할에서 기록이 달라지는지 검증할 수 있다.</p></div>
+<div class="section"><p>저자들은 맞춤형 서비스와 Linux·macOS 등 다른 운영체제로 조사 범위를 넓히는 방안을 제시했다(§7).</p><p><strong>검증 제안</strong> · 같은 실행 엔진에 연결한 클라이언트만 바꾸어 대화 이력의 차이를 비교하면 어느 역할에서 기록이 달라지는지 검증할 수 있다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-10"><h2 data-number="10">결론</h2>
-<div class="section"><p>로컬 LLM의 사용 흔적은 앱의 역할과 함께 해석해야 한다. 특정 제품에서 어떤 기록이 얼마나 오래 남는지는 이 초록만으로 판단할 수 없다.</p></div>
+<div class="section"><p>저자들은 아직 분석하지 않은 앱도 역할에 따라 조사 대상을 좁힐 수 있다고 본다(§7). 분류만으로 특정 기록이 남는지, 얼마나 오래 보관되는지까지 예측할 수는 없다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-11"><h2 data-number="11">배경지식으로 알아야 할 단어</h2>
 <div class="section"><dl class="glossary"><dt>로컬 LLM</dt><dd>기기에서 직접 실행하는 대규모 언어 모델이다.</dd><dt>런타임</dt><dd>모델을 불러와 입력을 처리하고 출력을 만드는 실행 환경이다.</dd><dt>클라이언트</dt><dd>사용자 입력을 실행 환경에 전달하고 결과를 보여 주는 프로그램이다.</dd></dl></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-12"><h2 data-number="12">출처 확인 메모</h2>
-<div class="section"><p>DOI 등록 정보와 OpenAlex W4415902700에 수록된 저자 초록을 대조했다. 세 가지 앱 역할과 기록 유형은 초록 기준이다. 원문 본문·표, 제품별 결과, 도구의 동작과 성능은 확인하지 않았다.</p><span class="cite"><a href="https://doi.org/10.1016/j.fsidi.2025.301987" target="_blank" rel="noopener noreferrer">출판사 DOI ↗</a> <a href="https://openalex.org/W4415902700" target="_blank" rel="noopener noreferrer">공개 초록 ↗</a></span></div>
+<div class="section"><p>서지와 공개 초록은 DOI 등록 정보와 OpenAlex W4415902700에서 대조했다. 본문은 검토자가 출판사 공개 HTML에서 확인해 제공한 메모를 바탕으로 요약했다. §1.1은 앱의 역할·기록 유형·도구의 기능, §6은 운영체제와 복구 범위의 한계, §7은 미분석 앱에 대한 적용과 후속 연구의 근거다. 정량표와 앱별 복구율은 확인하지 않았다.</p><span class="cite"><a href="https://doi.org/10.1016/j.fsidi.2025.301987" target="_blank" rel="noopener noreferrer">출판사 DOI ↗</a> <a href="https://www.sciencedirect.com/science/article/pii/S2666281725001271" target="_blank" rel="noopener noreferrer">공개 HTML ↗</a> <a href="https://openalex.org/W4415902700" target="_blank" rel="noopener noreferrer">공개 초록 ↗</a></span></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 </div></div>
 <nav class="pager" aria-label="앞뒤 논문">

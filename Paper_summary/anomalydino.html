@@ -226,14 +226,14 @@ tr:nth-child(even) { background:var(--ice) }
 <section id="part-7"><h2 data-number="07">주요 결과</h2>
 <div class="section"><p class="scroll-hint">표를 좌우로 밀어 확인하세요.</p>
 <div class="table-wrap" role="region" aria-label="AnomalyDINO 주요 결과 비교" tabindex="0">
-<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">주요 결과</th><th scope="col">원문 근거</th></tr></thead>
+<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">저자 보고값</th><th scope="col">원문 근거</th></tr></thead>
 <tbody>
 <tr><td>정상 1장, MVTec-AD: WinCLIP+ → AnomalyDINO-S</td><td>이미지 AUROC 93.1% → 96.6±0.4%</td><td>표 2, PDF p. 6</td></tr>
 <tr><td>정상 1장, VisA: APRIL-GAN → AnomalyDINO-S</td><td>이미지 AUROC 91.2% → 87.4±1.2%</td><td>표 3, PDF p. 7</td></tr>
 <tr><td>묶음 제로샷, MVTec-AD: MuSc → AnomalyDINO-S</td><td>이미지 AUROC 97.8% → 94.2%</td><td>표 4, PDF p. 7</td></tr>
 <tr><td>묶음 제로샷, VisA: MuSc → AnomalyDINO-S</td><td>이미지 AUROC 92.8% → 90.7%</td><td>표 4, PDF p. 7</td></tr>
 </tbody></table></div>
-<p>정상 1장으로 MVTec-AD에서는 WinCLIP+보다 3.5%p 높았지만 VisA에서는 APRIL-GAN보다 낮았다. 묶음 제로샷은 두 데이터셋 모두 MuSc가 앞섰다.</p></div>
+<p><strong>보고값으로 재계산</strong> · 정상 사진 한 장을 쓴 AnomalyDINO-S의 이미지 AUROC는 MVTec-AD에서 WinCLIP+보다 3.5%p 높았지만 VisA에서는 APRIL-GAN보다 낮았다. 묶음 제로샷은 두 데이터셋 모두 MuSc가 앞섰다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-8"><h2 data-number="08">비판적 평가</h2>
 <div class="section"><p>다른 부분을 짚기 쉽지만 조합 오류에는 약하다. 서로 다른 전선 대신 파란 전선이 두 개 있어도 각각은 정상 패치와 닮아 결함을 놓쳤다.</p></div>

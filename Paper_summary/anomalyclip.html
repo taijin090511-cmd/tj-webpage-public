@@ -226,14 +226,14 @@ tr:nth-child(even) { background:var(--ice) }
 <section id="part-7"><h2 data-number="07">주요 결과</h2>
 <div class="section"><p class="scroll-hint">표를 좌우로 밀어 확인하세요.</p>
 <div class="table-wrap" role="region" aria-label="AnomalyCLIP 주요 결과 비교" tabindex="0">
-<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">주요 결과</th><th scope="col">원문 근거</th></tr></thead>
+<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">저자 보고값</th><th scope="col">원문 근거</th></tr></thead>
 <tbody>
 <tr><td>MVTec AD · WinCLIP 대 AnomalyCLIP</td><td>이미지 AUROC 91.8% 대 91.5%, 픽셀 AUROC 85.1% 대 91.1%</td><td>표 1 · PDF p. 7</td></tr>
 <tr><td>VisA · WinCLIP 대 AnomalyCLIP</td><td>이미지 AUROC 78.1% 대 82.1%, 픽셀 AUROC 79.6% 대 95.5%</td><td>표 1 · PDF p. 7</td></tr>
 <tr><td>VisA · AnomalyCLIP 이미지 정답만 사용 → 픽셀 정답 추가</td><td>픽셀 AUROC 86.6% → 95.5%</td><td>표 5 · PDF p. 9</td></tr>
 <tr><td>보조 자료 변경 · MVTec AD → ColonDB 기반 자료</td><td>픽셀 AUROC: 용종 영상 Kvasir 78.9% → 92.5%, 피부 영상 ISIC 89.7% → 83.0%</td><td>표 2, 3 · PDF pp. 8–9</td></tr>
 </tbody></table></div>
-<p>MVTec AD에서는 WinCLIP보다 위치를 잘 찾았지만 이미지 판별은 뒤졌다. VisA에서는 픽셀 정답을 더하자 픽셀 AUROC가 8.9%p 올랐다.</p></div>
+<p><strong>보고값으로 재계산</strong> · VisA에서 이미지 정답에 픽셀 정답을 더한 조건은 이미지 정답만 쓴 조건보다 픽셀 AUROC가 8.9%p 높았다. MVTec AD에서는 AnomalyCLIP이 WinCLIP보다 픽셀 AUROC는 높았지만 이미지 AUROC는 낮았다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-8"><h2 data-number="08">비판적 평가</h2>
 <div class="section"><p>보조 자료를 바꾸자 용종과 피부 영상에서 성능이 반대로 움직인 점까지 보인 것이 강점이다. 두 산업 자료의 WinCLIP 수치는 원 논문 인용값이라 격차를 문구 설계만의 효과로 볼 수 없다.</p></div>

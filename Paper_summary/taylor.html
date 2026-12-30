@@ -206,7 +206,7 @@ tr:nth-child(even) { background:var(--ice) }
   <dt>원문</dt><dd><span class="cite"><a href="https://arxiv.org/pdf/1906.10771v1" target="_blank" rel="noopener noreferrer">PDF · v1 ↗</a></span></dd>
 </dl></div>
 <section id="part-1"><h2 data-number="01">TL;DR</h2>
-<div class="section"><p>영상 특징을 찾는 필터를 빼면 예측 오차를 나타내는 손실이 얼마나 변할지 추정한다. 현재 기울기로 변화를 어림하는 테일러 근사를 쓰면 필터를 일일이 꺼 볼 필요가 없다. ImageNet에서 ResNet-101의 연산량을 약 40% 줄이자 1순위 예측 오류율은 0.02%p 올랐다.</p></div>
+<div class="section"><p>영상 특징을 찾는 필터를 빼면 예측 오차를 나타내는 손실이 얼마나 변할지 추정한다. 현재 기울기로 변화를 어림하는 테일러 근사를 쓰면 필터를 일일이 꺼 볼 필요가 없다. 저자의 ImageNet 실험에서 ResNet-101의 연산량은 7.80에서 4.70 GFLOPs로 줄었고, 1순위 예측 오류율은 22.63%에서 22.65%로 바뀌었다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-2"><h2 data-number="02">연구 배경 및 필요성</h2>
 <div class="section"><p>필터를 통째로 빼는 가지치기는 연산을 줄이지만, 필터를 하나씩 꺼서 손실을 직접 재려면 후보 수만큼 신경망을 실행해야 한다.</p></div>
@@ -226,14 +226,14 @@ tr:nth-child(even) { background:var(--ice) }
 <section id="part-7"><h2 data-number="07">주요 결과</h2>
 <div class="section"><p class="scroll-hint">표를 좌우로 밀어 확인하세요.</p>
 <div class="table-wrap" role="region" aria-label="Taylor 가지치기 주요 결과 비교" tabindex="0">
-<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">주요 결과</th><th scope="col">원문 근거</th></tr></thead>
+<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">저자 보고값</th><th scope="col">원문 근거</th></tr></thead>
 <tbody>
 <tr><td>CIFAR-10, ResNet-18, 두 번째 BN 뒤</td><td>전 층 순위 상관계수 1차 0.924, 2차 0.957</td><td>표 1, PDF p. 6</td></tr>
 <tr><td>ImageNet, ResNet-101, 우회 연결 제외</td><td>전 층 순위 상관계수 BN 뒤 1차 0.965, 가중치 크기 0.587, 출력 기반 0.287</td><td>표 2, PDF p. 7</td></tr>
 <tr><td>ResNet-101 원본 → Taylor-FO-BN-75%</td><td>연산량 7.80 → 4.70 GFLOPs, 매개변수 4,470만 → 3,120만 개, Top-1 오류율 22.63% → 22.65%</td><td>표 3, PDF p. 8</td></tr>
 <tr><td>같은 두 모델, Tesla V100, 한 묶음 256장</td><td>묶음당 추론 시간 379.8 → 313.5 ms</td><td>표 5, PDF p. 11</td></tr>
 </tbody></table></div>
-<p>75%는 남긴 뉴런의 비율이다. 연산량은 39.7%, 매개변수는 30.2% 줄었지만 256장 처리 시간은 17.5% 줄었다.</p></div>
+<p><strong>보고값으로 재계산</strong> · 75%는 남긴 뉴런의 비율이다. 원본 대비 연산량은 39.7%, 매개변수 수는 30.2%, 256장 처리 시간은 17.5% 줄었다. Top-1 오류율은 0.02%p 높아졌다.</p></div>
 <a class="chapter-home" href="#contents">↑ 목차로</a></section>
 <section id="part-8"><h2 data-number="08">비판적 평가</h2>
 <div class="section"><p>순위와 분류 오류를 따로 검증한 점이 강점이다. 표 2의 0.965는 층별 평균 0.870이나 우회 연결까지 합친 0.946과 구별해야 한다.</p></div>
