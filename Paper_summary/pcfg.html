@@ -127,26 +127,56 @@ tr:nth-child(even) { background:var(--ice) }
   .nav a { font-size:.875rem }
 }
 
-.paper-switch { display:none }
+/* Field navigation remains available without JavaScript. */
+.browse { display:flex; gap:12px; align-items:flex-start; margin-bottom:18px }
+.browse > details { flex:1; min-width:0 }
+.browse summary,.more summary { display:flex; justify-content:space-between; gap:8px; padding:9px 14px; min-height:46px; border:1px solid var(--line); border-radius:10px; background:#fff; line-height:1.5 }
+.browse summary strong { color:var(--blue); font-weight:650; font-size:.93rem }
+.browse summary::after,.more summary::after { content:""; width:7px; height:7px; flex:none; border:solid var(--blue); border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); margin-inline:3px }
+.browse [open] summary::after,.more[open] summary::after { transform:translateY(2px) rotate(225deg) }
+.browse summary:hover,.more summary:hover { border-color:var(--sea) }
+.browse a.all { display:flex; min-height:46px; align-items:center; padding-inline:10px; font-weight:650; font-size:.94rem; color:var(--blue) }
+.browse .nav,.more .nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:8px; padding:10px 0 0; border:0; margin:0 }
+.nav a { color:var(--blue); background:var(--ice); border:1px solid var(--line); border-radius:8px; text-align:center; line-height:1.4 }
+.nav a[aria-current] { color:#fff; background:var(--sea); border-color:var(--sea); padding:6px }
+.more { margin-bottom:14px }
+.meta dd { min-width:0; overflow-wrap:anywhere }
+.cite { display:flex; flex-wrap:wrap; column-gap:18px }
+.steps { margin:0; padding-left:1.45rem }
+.steps li + li { margin-top:10px }
+.steps li::marker { font-weight:750; color:var(--blue) }
+.glossary dt { margin-top:14px; color:var(--blue); font-weight:700 }
+.reading .evidence { min-width:560px; table-layout:fixed }
+.evidence th { width:30% }
+.evidence th:nth-child(2) { width:48% }
+.evidence th:last-child { width:22% }
+.evidence td { vertical-align:top; overflow-wrap:anywhere }
 @media (max-width:760px) {
-  .paper-switch:not([hidden]) {
-    display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:46px;
-    padding:8px 14px; margin-bottom:14px; border:1px solid var(--line); border-radius:10px;
-    font:inherit; font-size:.9rem; font-weight:750; background:white; color:var(--navy); cursor:pointer;
-  }
-  .paper-switch span { display:flex; align-items:center; gap:9px; color:var(--blue); font-size:.875rem; font-weight:650 }
-  .paper-switch span::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg) }
-  .paper-switch[aria-expanded="true"] span::after { transform:translateY(2px) rotate(225deg) }
-  .paper-switch:not([hidden])[aria-expanded="false"] + .nav { display:none }
-  .paper-switch:not([hidden]) + .nav { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding-bottom:14px; margin-bottom:14px }
-  .paper-switch:not([hidden]) + .nav [aria-current] { display:none }
-  .paper-switch:not([hidden]) + .nav a { color:var(--blue); background:var(--ice); border-radius:8px }
+  .browse { gap:6px; margin-bottom:12px }
+  .browse summary,.more summary { font-size:.88rem; padding:9px 10px; gap:5px }
+  .browse summary strong { font-size:.85rem; white-space:nowrap }
+  .browse summary .wide { display:none }
+  .browse a.all { font-size:.87rem; padding-inline:5px }
+  .browse .nav,.more .nav { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .browse .nav { grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr)) }
+  .pager a { max-width:100% }
 }
 </style></head><body class="paper-page"><header><div class="wrap"><a class="brand" href="../main.html" aria-label="TJ Webpage 홈"><img class="brand-mark" src="../assets/tj-mark.svg" width="42" height="42" alt=""><span>TJ Webpage</span></a><a class="home" href="index.html">← 논문 목록</a></div></header><section class="hero"><div class="wrap"><div class="eyebrow">패스워드 연구 <span><time datetime="2009">2009</time> · IEEE S&amp;P</span></div>
 <div class="paper-title"><h1>PCFG</h1><span>확률 문법</span></div><p class="lead">Password Cracking Using Probabilistic Context-Free Grammars</p></div></section>
 <main class="wrap">
-<button class="paper-switch" type="button" aria-controls="paper-links" aria-expanded="false" hidden>PCFG <span>다른 논문 보기</span></button>
-<nav id="paper-links" aria-label="모델 페이지 이동" class="nav"><a aria-current="page" href="pcfg.html">PCFG</a><a href="markov.html">Markov</a><a href="omen.html">OMEN</a><a href="fla.html">FLA</a><a href="passgan.html">PassGAN</a><a href="passgpt.html">PassGPT</a><a href="pagpassgpt.html">PagPassGPT</a></nav>
+<div class="browse">
+<details><summary aria-label="패스워드 연구, 7편 중 1번째, 현재 PCFG. 다른 논문 선택"><span>패스워드 연구 <span class="wide">· 7편</span></span><strong>논문 선택</strong></summary>
+<nav id="paper-links" aria-label="패스워드 연구 논문 선택" class="nav">
+  <a aria-current="page" href="pcfg.html">PCFG</a>
+  <a href="markov.html">Markov</a>
+  <a href="omen.html">OMEN</a>
+  <a href="fla.html">FLA</a>
+  <a href="passgan.html">PassGAN</a>
+  <a href="passgpt.html">PassGPT</a>
+  <a href="pagpassgpt.html">PagPassGPT</a>
+</nav></details>
+<a class="all" href="index.html">전체 분류</a>
+</div>
 <div class="reader">
 <nav class="contents" id="contents" aria-label="논문 목차">
 <details>
@@ -184,17 +214,19 @@ tr:nth-child(even) { background:var(--ice) }
 <nav class="pager" aria-label="앞뒤 논문">
 <a class="action" rel="next" href="markov.html">다음 · Markov →</a>
 </nav>
-<nav aria-label="모델 페이지 이동" class="nav"><a aria-current="page" href="pcfg.html">PCFG</a><a href="markov.html">Markov</a><a href="omen.html">OMEN</a><a href="fla.html">FLA</a><a href="passgan.html">PassGAN</a><a href="passgpt.html">PassGPT</a><a href="pagpassgpt.html">PagPassGPT</a></nav><a class="back" href="index.html">← 논문 요약 목록</a></main>
+<details class="more"><summary>패스워드 연구 · 전체 7편</summary>
+<nav aria-label="같은 분야 논문" class="nav">
+  <a aria-current="page" href="pcfg.html">PCFG</a>
+  <a href="markov.html">Markov</a>
+  <a href="omen.html">OMEN</a>
+  <a href="fla.html">FLA</a>
+  <a href="passgan.html">PassGAN</a>
+  <a href="passgpt.html">PassGPT</a>
+  <a href="pagpassgpt.html">PagPassGPT</a>
+</nav></details>
+<a class="back" href="index.html">← 논문 요약 목록</a></main>
 <script>
 (() => {
-  const switcher = document.querySelector('.paper-switch');
-  switcher.addEventListener('click', () => {
-    const open = switcher.getAttribute('aria-expanded') === 'true';
-    switcher.setAttribute('aria-expanded', String(!open));
-    switcher.querySelector('span').textContent = open ? '다른 논문 보기' : '목록 닫기';
-  });
-  switcher.hidden = false;
-
   const toc = document.getElementById('contents');
   const details = toc.querySelector('details');
   const links = [...toc.querySelectorAll('a')];

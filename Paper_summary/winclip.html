@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>WinCLIP 논문 요약 | TJ Webpage</title>
+<link rel="icon" type="image/svg+xml" href="../assets/tj-mark.svg">
+<style>
+:root {
+  color-scheme:light; --navy:#172f55; --sea:#245b91; --ice:#f2f6fc; --ink:#20344e; --muted:#465b77;
+  --blue:#174f9c; --line:#cfdded; --panel:#e4efff; --gutter:clamp(18px,4.6vw,56px);
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--ice); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; word-break:keep-all; overflow-wrap:anywhere }
+.wrap { width:min(1080px,100% - 2 * var(--gutter)); margin-inline:auto }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1,h2,h3 { color:var(--navy); letter-spacing:-.035em; line-height:1.36; text-wrap:balance }
+h1 { font-size:clamp(2rem,4vw,3rem); line-height:1.2 }
+h2 { font-size:clamp(1.3rem,2.3vw,1.65rem) }
+a { color:var(--blue); text-underline-offset:.22em }
+a:hover { color:#113c78 }
+:focus-visible { outline:3px solid #095cbc; outline-offset:3px }
+[id] { scroll-margin-top:20px }
+header { border-bottom:1px solid #ffffff40; background:var(--sea) }
+header :focus-visible { outline-color:white }
+header .wrap,footer .wrap { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+header .wrap { min-height:74px; padding-block:8px }
+header a,.action,.back,.top-link { display:inline-flex; gap:10px; align-items:center; min-height:44px; text-decoration:none; font-weight:700; font-size:.9375rem }
+.brand { color:white; font-size:1.18rem; font-weight:800; letter-spacing:-.04em }
+.brand:hover { color:var(--panel) }
+.brand-mark { width:36px; height:36px; border-radius:25%; box-shadow:0 0 0 1px #ffffff75 }
+.home,.top-link,.back { border:1px solid #b7cce8; border-radius:9px; padding:6px 15px; background:white }
+.home:hover,.top-link:hover,.back:hover { background:var(--ice); border-color:var(--blue) }
+.hero { padding-block:clamp(20px,3.2vw,36px); background:var(--sea) }
+.hero h1 { color:white }
+.hero .eyebrow { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; color:#e2edfc; letter-spacing:0; font-size:.9rem; font-weight:550 }
+.hero .eyebrow span { border-left:1px solid #ffffff70; padding-left:12px; line-height:1.25 }
+.paper-title { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px }
+.paper-title span { color:white; background:#ffffff15; border:1px solid #ffffff66; padding:3px 9px; border-radius:6px; font-size:.875rem; font-weight:600 }
+.hero p { color:white; margin-top:10px; max-width:52rem; line-height:1.55; word-break:normal; text-wrap:pretty }
+.eyebrow { color:var(--blue); font-size:.8125rem; font-weight:750; letter-spacing:.07em; margin-bottom:10px }
+.action { background:var(--sea); color:white; border-radius:9px; padding:10px 18px; gap:20px; justify-content:space-between }
+.action:hover { background:var(--blue); color:white }
+main.wrap,.work { padding-block:clamp(26px,4vw,46px) clamp(44px,7vw,80px) }
+footer .wrap { border-top:1px solid var(--line); padding-block:24px 32px; color:var(--muted); font-size:.85rem }
+footer strong { color:var(--navy) }
+@media (max-width:600px) {
+  header .wrap { min-height:64px; gap:6px }
+  .brand { font-size:1.02rem; gap:7px }
+  .brand-mark { width:31px; height:31px }
+  .home { font-size:.875rem; padding-inline:10px }
+  .hero p { font-size:.96rem }
+  .hero .eyebrow { gap:4px 8px; font-size:.85rem }
+  .hero .eyebrow span { padding-left:8px }
+  footer .wrap { gap:8px; font-size:.8125rem }
+}
+
+body { background:white }
+.reader { display:grid; grid-template-columns:254px minmax(0,1fr); gap:clamp(30px,4vw,60px); align-items:start }
+.contents { background:var(--ice); border:1px solid var(--line); border-radius:12px; padding:6px 14px; position:sticky; top:18px; max-height:calc(100vh - 36px); overflow:auto }
+summary { display:flex; align-items:center; gap:9px; list-style:none; padding:8px 4px; cursor:pointer; font-weight:750; color:var(--navy); min-height:46px }
+summary::-webkit-details-marker { display:none }
+.toc-count { font-size:.83rem; font-weight:550; color:var(--muted) }
+.toc-action { margin-left:auto; display:flex; align-items:center; gap:9px; font-size:.875rem; color:var(--blue); white-space:nowrap }
+.toc-action::after { content:""; width:7px; height:7px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg) }
+[open] .toc-action::after { transform:translateY(2px) rotate(225deg) }
+[open] .show-toc,details:not([open]) .hide-toc { display:none }
+summary:hover .toc-action { text-decoration:underline; text-underline-offset:.22em }
+.contents-list a[aria-current="location"] { color:var(--navy); background:var(--panel); border-radius:6px; box-shadow:inset 3px 0 var(--blue) }
+.contents-list a[aria-current="location"] .num { color:var(--navy) }
+.reading a[href^="https:"] { display:inline-flex; align-items:center; vertical-align:middle; min-height:44px; min-width:44px }
+.contents-list { border-top:1px solid var(--line); padding-block:6px }
+.contents-list a { display:flex; align-items:baseline; gap:10px; padding:10px 8px; min-height:44px; color:var(--ink); font-weight:550; text-decoration:none; font-size:.91rem; line-height:1.6 }
+.contents-list a:hover { text-decoration:underline; color:var(--blue) }
+.contents-list .num { flex:none; white-space:nowrap; min-width:2.2ch }
+.contents-list a span[aria-hidden] { flex:none }
+.num,.section-no { font-size:.83rem; font-weight:750; font-variant-numeric:tabular-nums; color:var(--blue) }
+.contents-list a span:last-child[aria-hidden] { margin-left:auto }
+.reading { min-width:0; line-height:1.85 }
+.reading > section { margin-block:42px; padding-top:28px; border-top:1px solid var(--line) }
+.reading h2 { margin-bottom:14px }
+.reading > section:target h2 { color:var(--blue) }
+@media (max-width:930px) {
+  .reader { grid-template-columns:minmax(0,1fr); gap:26px }
+  .contents { position:static; max-height:none; overflow:visible }
+  .contents-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px }
+  .reading > section { margin-block:30px; padding-top:22px }
+}
+@media (max-width:600px) {
+  .contents { padding-inline:12px }
+  .contents-list { column-gap:10px }
+  .contents-list a { gap:6px; padding:10px 3px; font-size:.875rem }
+}
+@media (max-width:359px) { .contents-list { grid-template-columns:1fr } }
+
+.nav,.pager { display:flex; align-items:center; flex-wrap:wrap; gap:5px 14px; margin-bottom:30px; padding-bottom:12px; border-bottom:1px solid var(--line) }
+.nav a { display:inline-flex; min-height:44px; min-width:44px; justify-content:center; align-items:center; font-size:.94rem; font-weight:650; padding:6px; color:var(--muted); text-decoration:none }
+.nav a:hover { text-decoration:underline }
+.nav [aria-current] { background:var(--sea); color:white; padding-inline:14px; border-radius:8px }
+.meta dl { display:grid; grid-template-columns:6.2rem minmax(0,1fr); gap:11px 18px; font-size:.96rem; line-height:1.65 }
+dt { color:var(--muted); font-weight:650 }
+dd:first-of-type { font-size:1.1rem; font-weight:700; color:var(--navy) }
+.reading section p { line-height:1.88; font-size:1.055rem }
+.reading section p + p { margin-top:14px }
+.reading section h2 { display:flex; gap:12px; align-items:baseline }
+.reading section h2::before { content:attr(data-number); color:var(--blue); font-size:1rem; font-variant-numeric:tabular-nums }
+.chapter-home { display:none }
+.table-wrap { margin:18px 0; overflow-x:auto; border:1px solid var(--line); border-radius:10px }
+table { border-collapse:collapse; width:100%; min-width:550px; text-align:left; line-height:1.65; font-variant-numeric:tabular-nums; font-size:.96rem }
+th,td { padding:13px 16px; vertical-align:top }
+th { color:var(--navy); background:var(--panel) }
+td { border-top:1px solid var(--line) }
+tr:nth-child(even) { background:var(--ice) }
+.scroll-hint { display:none }
+.pager { justify-content:space-between; border:0; padding:0; gap:10px }
+.pager [rel=next] { margin-left:auto }
+.pager [rel=prev] { background:var(--ice); color:var(--blue) }
+.pager [rel=prev]:hover { background:var(--panel) }
+@media (max-width:930px) {
+  .chapter-home { display:inline-flex; align-items:center; min-height:44px; margin-top:8px; font-size:.9rem; font-weight:650 }
+  .nav { gap:2px 8px; margin-bottom:20px }
+  .reading section p { font-size:1rem; line-height:1.8 }
+}
+@media (max-width:620px) {
+  .meta dl { grid-template-columns:4.8rem minmax(0,1fr); gap:12px; font-size:.91rem }
+  dd:first-of-type { font-size:1rem }
+  .scroll-hint { display:block; font-size:.875rem; color:var(--muted) }
+  .table-wrap { margin-top:9px }
+  .pager .action { font-size:.875rem; padding-inline:11px; gap:6px }
+  .nav a { font-size:.875rem }
+}
+
+/* Field navigation remains available without JavaScript. */
+.browse { display:flex; gap:12px; align-items:flex-start; margin-bottom:18px }
+.browse > details { flex:1; min-width:0 }
+.browse summary,.more summary { display:flex; justify-content:space-between; gap:8px; padding:9px 14px; min-height:46px; border:1px solid var(--line); border-radius:10px; background:#fff; line-height:1.5 }
+.browse summary strong { color:var(--blue); font-weight:650; font-size:.93rem }
+.browse summary::after,.more summary::after { content:""; width:7px; height:7px; flex:none; border:solid var(--blue); border-width:0 2px 2px 0; transform:translateY(-2px) rotate(45deg); margin-inline:3px }
+.browse [open] summary::after,.more[open] summary::after { transform:translateY(2px) rotate(225deg) }
+.browse summary:hover,.more summary:hover { border-color:var(--sea) }
+.browse a.all { display:flex; min-height:46px; align-items:center; padding-inline:10px; font-weight:650; font-size:.94rem; color:var(--blue) }
+.browse .nav,.more .nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:8px; padding:10px 0 0; border:0; margin:0 }
+.nav a { color:var(--blue); background:var(--ice); border:1px solid var(--line); border-radius:8px; text-align:center; line-height:1.4 }
+.nav a[aria-current] { color:#fff; background:var(--sea); border-color:var(--sea); padding:6px }
+.more { margin-bottom:14px }
+.meta dd { min-width:0; overflow-wrap:anywhere }
+.cite { display:flex; flex-wrap:wrap; column-gap:18px }
+.steps { margin:0; padding-left:1.45rem }
+.steps li + li { margin-top:10px }
+.steps li::marker { font-weight:750; color:var(--blue) }
+.glossary dt { margin-top:14px; color:var(--blue); font-weight:700 }
+.reading .evidence { min-width:560px; table-layout:fixed }
+.evidence th { width:30% }
+.evidence th:nth-child(2) { width:48% }
+.evidence th:last-child { width:22% }
+.evidence td { vertical-align:top; overflow-wrap:anywhere }
+@media (max-width:760px) {
+  .browse { gap:6px; margin-bottom:12px }
+  .browse summary,.more summary { font-size:.88rem; padding:9px 10px; gap:5px }
+  .browse summary strong { font-size:.85rem; white-space:nowrap }
+  .browse summary .wide { display:none }
+  .browse a.all { font-size:.87rem; padding-inline:5px }
+  .browse .nav,.more .nav { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .browse .nav { grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr)) }
+  .pager a { max-width:100% }
+}
+</style></head><body class="paper-page"><header><div class="wrap"><a class="brand" href="../main.html" aria-label="TJ Webpage 홈"><img class="brand-mark" src="../assets/tj-mark.svg" width="42" height="42" alt=""><span>TJ Webpage</span></a><a class="home" href="index.html#edge">← 논문 목록</a></div></header><section class="hero"><div class="wrap"><div class="eyebrow">온디바이스 / 이상탐지 <span><time datetime="2023">2023</time> · CVPR</span></div>
+<div class="paper-title"><h1>WinCLIP</h1><span>제로샷과 소수 정상 예시</span></div><p class="lead">양품 사진 한 장이 있으면 결함 위치를 얼마나 더 잘 찾을 수 있을까?</p></div></section>
+<main class="wrap">
+<div class="browse">
+<details><summary aria-label="온디바이스 / 이상탐지, 7편 중 1번째, 현재 WinCLIP. 다른 논문 선택"><span>이상탐지·엣지 <span class="wide">· 7편</span></span><strong>논문 선택</strong></summary>
+<nav id="paper-links" aria-label="온디바이스 / 이상탐지 논문 선택" class="nav">
+  <a aria-current="page" href="winclip.html">WinCLIP</a>
+  <a href="anomalyclip.html">AnomalyCLIP</a>
+  <a href="anomalydino.html">AnomalyDINO</a>
+  <a href="dinov3.html">DINOv3</a>
+  <a href="addino.html">AD-DINOv3</a>
+  <a href="lizad.html">LiZAD</a>
+  <a href="taylor.html">Taylor 가지치기</a>
+</nav></details>
+<a class="all" href="index.html">전체 분류</a>
+</div>
+<div class="reader">
+<nav class="contents" id="contents" aria-label="논문 목차">
+<details>
+<summary>목차 <span class="toc-count">12개 항목</span>
+<span class="toc-action"><span class="show-toc">펼치기</span><span class="hide-toc">접기</span></span></summary>
+<div class="contents-list">
+<a href="#part-1"><span class="num">01</span><span>TL;DR</span></a>
+<a href="#part-2"><span class="num">02</span><span>연구 배경 및 필요성</span></a>
+<a href="#part-3"><span class="num">03</span><span>관련 연구와 차이점</span></a>
+<a href="#part-4"><span class="num">04</span><span>핵심 기여</span></a>
+<a href="#part-5"><span class="num">05</span><span>제안 방법론</span></a>
+<a href="#part-6"><span class="num">06</span><span>실험 설정</span></a>
+<a href="#part-7"><span class="num">07</span><span>주요 결과</span></a>
+<a href="#part-8"><span class="num">08</span><span>비판적 평가</span></a>
+<a href="#part-9"><span class="num">09</span><span>향후 연구 방향</span></a>
+<a href="#part-10"><span class="num">10</span><span>결론</span></a>
+<a href="#part-11"><span class="num">11</span><span>배경지식으로 알아야 할 단어</span></a>
+<a href="#part-12"><span class="num">12</span><span>출처 확인 메모</span></a>
+</div></details></nav>
+<div class="reading">
+<div class="meta"><dl>
+  <dt>논문 제목</dt><dd><span lang="en">WinCLIP: Zero-/Few-Shot Anomaly Classification and Segmentation</span></dd>
+  <dt>저자</dt><dd>Jongheon Jeong, Yang Zou, Taewan Kim, Dongqing Zhang, Avinash Ravichandran, Onkar Dabeer</dd>
+  <dt>발표/출판</dt><dd>2023 · IEEE/CVF CVPR, pp. 19606–19616</dd>
+  <dt>식별자</dt><dd>arXiv:2303.14814v1 · DOI 10.1109/CVPR52729.2023.01878</dd>
+  <dt>확인 범위</dt><dd>본문 일부 · PDF pp. 1–8 · §1, §3–4, §5.1–5.2, §5.4 · 표 1, 3, 4</dd>
+  <dt>원문</dt><dd><span class="cite"><a href="https://arxiv.org/pdf/2303.14814v1" target="_blank" rel="noopener noreferrer">PDF · v1 ↗</a> <a href="https://doi.org/10.1109/CVPR52729.2023.01878" target="_blank" rel="noopener noreferrer">출판사 DOI ↗</a></span></dd>
+</dl></div>
+<section id="part-1"><h2 data-number="01">TL;DR</h2>
+<div class="section"><p>WinCLIP은 사진과 글을 대조하는 모델인 CLIP을 추가 훈련 없이 쓴다. 제로샷 방식인 WinCLIP은 해당 품목의 예시 사진 없이 정상과 이상을 설명하는 문구로 결함을 찾는다. 양품 몇 장을 참고하는 WinCLIP+는 한 장만으로도 두 산업 데이터셋에서 결함 위치를 더 잘 짚었다.</p></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-2"><h2 data-number="02">연구 배경 및 필요성</h2>
+<div class="section"><p>기판의 부품 누락을 찾으려면 원래 무엇이 어디에 있어야 하는지 알아야 한다. 이때는 양품 사진이 말보다 유용할 수 있다.</p></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-3"><h2 data-number="03">관련 연구와 차이점</h2>
+<div class="section"><p>정상 사진과의 차이만 따지는 대신 정상과 이상을 모두 말로 정의한다. 검사자가 허용하는 흠집과 불량으로 보는 흠집의 차이를 문구에 담을 수 있다.</p></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-4"><h2 data-number="04">핵심 기여</h2>
+<div class="section"><p>사진 전체와 문구를 대조하던 방식을 작은 영역까지 확장해 불량 여부와 위치를 같은 기준으로 판단한다.</p></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-5"><h2 data-number="05">제안 방법론</h2>
+<div class="section"><ol class="steps"><li>상태를 나타내는 낱말과 문장 틀을 조합한다. CLIP이 문구를 수치로 바꾼 결과를 정상과 이상으로 나눠 평균한다.</li><li>사진 전체를 두 기준과 비교해 불량 여부를 가린다. 위치를 찾을 때는 여러 크기의 창을 옮기며 매긴 점수와 전체 점수를 낮은 값에 더 민감한 조화평균으로 합친다.</li><li>WinCLIP+만 양품의 부분별 특징을 저장한다. 검사 영역마다 가장 닮은 양품 부분과의 차이를 구해 문구 기반 점수와 결합한다.</li></ol></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-6"><h2 data-number="06">실험 설정</h2>
+<div class="section"><p>MVTec-AD와 VisA에서 제로샷은 CLIP-AC·MaskCLIP 등과, 양품 1·2·4장 조건은 PatchCore 등과 비교했다. 정상과 이상의 구별 능력을 나타내는 AUROC를 이미지와 픽셀별로 구했다. 정상 예시를 쓰는 실험에서는 5회 평균을 보고했다.</p></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-7"><h2 data-number="07">주요 결과</h2>
+<div class="section"><p class="scroll-hint">표를 좌우로 밀어 확인하세요.</p>
+<div class="table-wrap" role="region" aria-label="WinCLIP 주요 결과 비교" tabindex="0">
+<table class="evidence"><thead><tr><th scope="col">비교 조건</th><th scope="col">주요 결과</th><th scope="col">원문 근거</th></tr></thead>
+<tbody>
+<tr><td>MVTec-AD · 제로샷 WinCLIP</td><td>이미지 AUROC 91.8%, 픽셀 AUROC 85.1%</td><td>표 1, 4 · PDF pp. 7–8</td></tr>
+<tr><td>MVTec-AD · 양품 1장 WinCLIP+</td><td>이미지 AUROC 93.1%, 픽셀 AUROC 95.2%</td><td>표 1, 4 · PDF pp. 7–8</td></tr>
+<tr><td>VisA · 제로샷 WinCLIP</td><td>이미지 AUROC 78.1%, 픽셀 AUROC 79.6%</td><td>표 1, 4 · PDF pp. 7–8</td></tr>
+<tr><td>VisA · 양품 1장 WinCLIP+</td><td>이미지 AUROC 83.8%, 픽셀 AUROC 96.4%</td><td>표 1, 4 · PDF pp. 7–8</td></tr>
+</tbody></table></div>
+<p>VisA에서 두 방식의 격차는 이미지 5.7%p, 픽셀 16.8%p였다. 양품을 참고한 이점은 불량 판정보다 위치 찾기에서 더 컸다.</p></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-8"><h2 data-number="08">비판적 평가</h2>
+<div class="section"><p>상태 표현을 늘린 효과를 따로 보인 점이 강점이다. MVTec-AD의 이미지 AUROC가 74.0%에서 89.8%로 올랐다. 다만 VisA에서 양품 한 장을 쓸 때 이미지 AUROC의 표준편차는 4.0%p로, 반복 간 변동도 고려해야 한다.</p></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-9"><h2 data-number="09">향후 연구 방향</h2>
+<div class="section"><p><strong>검증 제안</strong> · 조명과 각도가 다른 양품 사진을 한 장씩 바꿔 가며 부품 누락과 표면 흠집을 각각 얼마나 놓치는지 비교할 필요가 있다.</p></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-10"><h2 data-number="10">결론</h2>
+<div class="section"><p>예시 없이도 검사를 시작할 수 있지만, 결함 위치가 중요하다면 양품 한 장을 확보할 가치가 있다.</p></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-11"><h2 data-number="11">배경지식으로 알아야 할 단어</h2>
+<div class="section"><dl class="glossary"><dt>제로샷</dt><dd>해당 품목의 예시 사진을 미리 주지 않는 조건이다.</dd><dt>few-normal-shot</dt><dd>불량 예시 없이 양품 몇 장만 제공하는 조건이다.</dd><dt>픽셀 AUROC</dt><dd>결함 화소에 정상 화소보다 높은 이상 점수를 주는 능력을 나타낸다.</dd></dl></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+<section id="part-12"><h2 data-number="12">출처 확인 메모</h2>
+<div class="section"><p>arXiv:2303.14814v1 PDF에서 §4–5(pp. 4–6), 분류 표 1·3(p. 7)과 위치 평가 표 4(p. 8)를 대조했다. 부록의 품목별 결과와 코드는 확인하지 않았다.</p><span class="cite"><a href="https://arxiv.org/pdf/2303.14814v1" target="_blank" rel="noopener noreferrer">PDF · v1 ↗</a> <a href="https://doi.org/10.1109/CVPR52729.2023.01878" target="_blank" rel="noopener noreferrer">출판사 DOI ↗</a></span></div>
+<a class="chapter-home" href="#contents">↑ 목차로</a></section>
+</div></div>
+<nav class="pager" aria-label="앞뒤 논문">
+<a class="action" rel="next" href="anomalyclip.html">다음 · AnomalyCLIP →</a>
+</nav>
+<details class="more"><summary>온디바이스 / 이상탐지 · 전체 7편</summary>
+<nav aria-label="같은 분야 논문" class="nav">
+  <a aria-current="page" href="winclip.html">WinCLIP</a>
+  <a href="anomalyclip.html">AnomalyCLIP</a>
+  <a href="anomalydino.html">AnomalyDINO</a>
+  <a href="dinov3.html">DINOv3</a>
+  <a href="addino.html">AD-DINOv3</a>
+  <a href="lizad.html">LiZAD</a>
+  <a href="taylor.html">Taylor 가지치기</a>
+</nav></details>
+<a class="back" href="index.html#edge">← 논문 요약 목록</a></main>
+<script>
+(() => {
+  const toc = document.getElementById('contents');
+  const details = toc.querySelector('details');
+  const links = [...toc.querySelectorAll('a')];
+  const sections = links.map(a => document.getElementById(a.hash.slice(1)));
+  const mobile = matchMedia('(max-width: 760px)');
+  const stacked = matchMedia('(max-width: 930px)');
+
+  function setDefault() {
+    details.open = !mobile.matches || location.hash === '#contents';
+  }
+  setDefault();
+  mobile.addEventListener('change', setDefault);
+
+  // Change layout before the browser positions the fragment, even on a repeated link.
+  document.querySelector('.reader').addEventListener('click', event => {
+    const a = event.target.closest('a[href^="#"]');
+    if (!a || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    if (a.hash === '#contents') {
+      details.open = true;
+      toc.scrollTop = 0;
+    } else if (mobile.matches && toc.contains(a)) {
+      details.open = false;
+    }
+  });
+
+  let current;
+  function markSection() {
+    let next;
+    if (!stacked.matches && details.open) {
+      const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+      const line = Math.min(150, innerHeight / 4);
+      // The last headings can share the same scroll position at the end of the page.
+      sections.forEach((section, i) => {
+        const top = section.getBoundingClientRect().top;
+        if (top <= line || bottom) next = links[i];
+      });
+      if (bottom) {
+        const i = links.findIndex(a => a.hash === location.hash);
+        if (i >= 0 && sections[i].getBoundingClientRect().top >= 19) next = links[i];
+      }
+    }
+    if (next === current) return;
+    current?.removeAttribute('aria-current');
+    current = next;
+    if (!current) return;
+    current.setAttribute('aria-current', 'location');
+    const item = current.getBoundingClientRect(), panel = toc.getBoundingClientRect();
+    if (item.top < panel.top) toc.scrollTop += item.top - panel.top - 8;
+    if (item.bottom > panel.bottom) toc.scrollTop += item.bottom - panel.bottom + 8;
+  }
+  window.addEventListener('hashchange', () => {
+    // History traversal can change the fragment without a click.
+    const target = location.hash === '#contents' ? toc : sections.find(s => '#' + s.id === location.hash);
+    if (target && (target === toc || mobile.matches) && details.open !== (target === toc)) {
+      details.open = target === toc;
+      target.scrollIntoView();
+    }
+    markSection();
+  });
+  window.addEventListener('scroll', markSection, { passive:true });
+  window.addEventListener('resize', markSection);
+  details.addEventListener('toggle', markSection);
+  markSection();
+})();
+</script>
+</body></html>
